@@ -144,39 +144,19 @@
             position: relative;
             z-index: 10;
             min-height: 100dvh;
-            padding-top: calc(36px + var(--safe-top));
-            padding-bottom: calc(22px + var(--safe-bottom));
+            padding-top: calc(44px + var(--safe-top));
+            padding-bottom: calc(24px + var(--safe-bottom));
             padding-left: calc(16px + var(--safe-left));
             padding-right: calc(16px + var(--safe-right));
         }
 
         /* Glassmorphism с золотистой кромкой */
         .glass-card {
-            background: rgba(8, 26, 22, 0.58);
+            background: rgba(8, 26, 22, 0.6);
             backdrop-filter: blur(22px) saturate(160%);
             -webkit-backdrop-filter: blur(22px) saturate(160%);
-            border: 1px solid rgba(253, 224, 71, 0.22);
+            border: 1px solid rgba(253, 224, 71, 0.24);
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-        }
-
-        .chooser-pill {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .chooser-pill:active { transform: scale(0.95); }
-        .chooser-pill.active {
-            background: linear-gradient(135deg, #fde68a 0%, #f59e0b 60%, #d97706 100%);
-            color: #1c1917;
-            border-color: #fef3c7;
-            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
-            font-weight: 700;
-        }
-        .chooser-pill.done {
-            background: rgba(16, 185, 129, 0.12);
-            border-color: rgba(52, 211, 153, 0.3);
-            color: #a7f3d0;
-            opacity: 0.72;
         }
 
         /* Золотой заголовок */
@@ -223,7 +203,7 @@
             transform-origin: center bottom;
         }
         .gift-box-card.opening .gift-lid {
-            transform: translateY(-48px) rotate(-18deg) scale(0.92);
+            transform: translateY(-54px) rotate(-18deg) scale(0.92);
         }
 
         /* Узоры на обёрточной бумаге */
@@ -245,7 +225,7 @@
         .theme-ruby .box-body {
             background: linear-gradient(145deg, #be123c 0%, #9f1239 50%, #4c0519 100%);
             border: 1.5px solid rgba(254, 205, 211, 0.45);
-            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(0, 0, 0, 0.55);
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(225, 29, 72, 0.25);
         }
         .theme-ruby .box-lid {
             background: linear-gradient(145deg, #e11d48 0%, #9f1239 100%);
@@ -258,7 +238,7 @@
         .theme-emerald .box-body {
             background: linear-gradient(145deg, #047857 0%, #065f46 50%, #022c22 100%);
             border: 1.5px solid rgba(167, 243, 208, 0.45);
-            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(0, 0, 0, 0.55);
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(16, 185, 129, 0.25);
         }
         .theme-emerald .box-lid {
             background: linear-gradient(145deg, #10b981 0%, #047857 100%);
@@ -271,7 +251,7 @@
         .theme-sapphire .box-body {
             background: linear-gradient(145deg, #1d4ed8 0%, #1e3a8a 50%, #0f172a 100%);
             border: 1.5px solid rgba(191, 219, 254, 0.45);
-            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(0, 0, 0, 0.55);
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(59, 130, 246, 0.25);
         }
         .theme-sapphire .box-lid {
             background: linear-gradient(145deg, #3b82f6 0%, #1e40af 100%);
@@ -284,7 +264,7 @@
         .theme-amber .box-body {
             background: linear-gradient(145deg, #d97706 0%, #b45309 50%, #451a03 100%);
             border: 1.5px solid rgba(254, 243, 199, 0.45);
-            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(0, 0, 0, 0.55);
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(245, 158, 11, 0.28);
         }
         .theme-amber .box-lid {
             background: linear-gradient(145deg, #f59e0b 0%, #b45309 100%);
@@ -297,7 +277,7 @@
         .theme-plum .box-body {
             background: linear-gradient(145deg, #7e22ce 0%, #581c87 50%, #2e1065 100%);
             border: 1.5px solid rgba(233, 213, 255, 0.45);
-            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(0, 0, 0, 0.55);
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(168, 85, 247, 0.25);
         }
         .theme-plum .box-lid {
             background: linear-gradient(145deg, #a855f7 0%, #7e22ce 100%);
@@ -313,7 +293,7 @@
             100% { opacity: 1; transform: scale(1) translateY(0); }
         }
         .reveal-card-anim {
-            animation: cardPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            animation: cardPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
     </style>
 </head>
@@ -343,137 +323,190 @@
     <canvas id="snow-canvas"></canvas>
     <canvas id="confetti-canvas"></canvas>
 
-    <!-- Основное приложение -->
-    <div class="app-shell flex flex-col items-center justify-between max-w-3xl mx-auto">
-
-        <!-- Заголовок -->
-        <header class="w-full text-center mb-5">
+    <!-- ========================================================= -->
+    <!-- РЕЖИМ 1: ОРГАНИЗАТОР (когда нет валидного #d= в ссылке)   -->
+    <!-- ========================================================= -->
+    <div id="organizer-view" class="hidden app-shell flex flex-col items-center max-w-2xl mx-auto">
+        <header class="w-full text-center mb-6">
             <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-200/90 bg-white/5 border border-amber-300/20 rounded-full px-3.5 py-1 mb-2.5 backdrop-blur-md">
                 <span>🎄</span>
-                <span id="progress-text">Жеребьёвка</span>
+                <span>Режим организатора</span>
                 <span>✨</span>
             </div>
-            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight title-holiday leading-tight">
-                Тайный Санта
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight title-holiday leading-tight">
+                Тайный Санта — Жеребьёвка
             </h1>
-            <p class="font-script text-2xl sm:text-3xl text-amber-100/85 mt-0.5">
-                волшебный обмен подарками
+            <p class="text-slate-300 text-xs sm:text-sm mt-3 max-w-md mx-auto leading-relaxed">
+                Создайте персональную ссылку для каждой участницы. Все откроют свою ссылку на своём телефоне — без повторов и без риска вытянуть себя!
             </p>
         </header>
 
-        <!-- Шаг 1: Кто сейчас выбирает? -->
-        <section class="w-full glass-card rounded-3xl p-4 sm:p-5 mb-6">
-            <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-xs font-bold uppercase tracking-wider text-amber-200">
-                    1. Кто сейчас выбирает?
-                </span>
-                <span id="chooser-hint" class="text-[11px] text-slate-300">
-                    Выбери своё имя
+        <!-- Ввод участниц -->
+        <section class="w-full glass-card rounded-3xl p-5 mb-5">
+            <div class="flex items-center justify-between mb-2">
+                <label for="participants-input" class="text-xs font-bold uppercase tracking-wider text-amber-200">
+                    Список участниц
+                </label>
+                <span id="participants-count" class="text-[11px] text-slate-300">
+                    3 участницы
                 </span>
             </div>
-            <div id="choosers-list" class="flex flex-wrap gap-2">
-                <!-- Кнопки участниц -->
+            <textarea
+                id="participants-input"
+                rows="4"
+                class="w-full rounded-2xl bg-black/40 border border-white/20 p-3.5 text-sm sm:text-base text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition resize-none mb-4"
+                placeholder="Аиза&#10;Мереке&#10;Салтанат"
+            >Аиза
+Мереке
+Салтанат</textarea>
+
+            <button
+                id="btn-generate"
+                class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-stone-950 font-bold text-sm sm:text-base shadow-lg shadow-amber-500/25 transition active:scale-[0.98] flex items-center justify-center gap-2"
+            >
+                <span>🎁</span>
+                <span>Создать персональные ссылки</span>
+            </button>
+            <p id="organizer-error" class="hidden mt-3 text-center text-xs text-rose-300 bg-rose-950/50 border border-rose-500/30 rounded-xl py-2 px-3"></p>
+        </section>
+
+        <!-- Сгенерированные ссылки -->
+        <section id="links-section" class="hidden w-full glass-card rounded-3xl p-5 mb-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-amber-200">
+                    Персональные ссылки готовы
+                </h2>
+                <button
+                    id="btn-reshuffle"
+                    class="text-xs font-semibold text-amber-300 hover:text-amber-200 bg-white/5 border border-amber-300/25 rounded-full px-3 py-1.5 transition active:scale-95"
+                >
+                    🔄 Перемешать заново
+                </button>
+            </div>
+            <p class="text-xs text-slate-300 mb-4">
+                Отправьте каждой её личную ссылку. Имена получателей скрыты, чтобы сохранить интригу даже для вас!
+            </p>
+
+            <div id="links-list" class="flex flex-col gap-3">
+                <!-- Карточки ссылок -->
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-white/10 flex flex-col items-center">
+                <button
+                    id="btn-toggle-spoilers"
+                    class="text-xs text-slate-400 hover:text-amber-200 underline underline-offset-4 transition"
+                >
+                    Показать, кто кому выпал
+                </button>
             </div>
         </section>
 
-        <!-- Шаг 2: Коробки для выбора -->
-        <main class="w-full flex-1 flex flex-col items-center justify-center mb-6">
-            <div id="boxes-header" class="text-center mb-4 min-h-[24px]">
-                <p id="boxes-subtitle" class="text-sm text-amber-100/90 font-medium"></p>
-            </div>
-
-            <div id="boxes-stage" class="gift-stage w-full flex flex-wrap justify-center gap-7 sm:gap-8 items-center py-2">
-                <!-- Подарочные 3D-коробки -->
-            </div>
-        </main>
-
-        <!-- Нижняя панель -->
-        <footer class="w-full max-w-md glass-card rounded-3xl p-3 flex flex-col gap-2">
-            <div class="grid grid-cols-2 gap-2.5">
-                <button id="btn-edit" class="flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 font-semibold text-xs sm:text-sm py-3 px-3 rounded-2xl transition active:scale-95">
-                    <span>✏️</span>
-                    <span>Участницы</span>
-                </button>
-                <button id="btn-reset" class="flex items-center justify-center gap-1.5 bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-stone-950 font-bold text-xs sm:text-sm py-3 px-3 rounded-2xl shadow-lg shadow-amber-500/20 transition active:scale-95">
-                    <span>🔄</span>
-                    <span>Начать заново</span>
-                </button>
-            </div>
+        <footer class="mt-auto pt-4 text-center text-[11px] text-slate-400/80">
+            Работает полностью в браузере · Без регистрации и серверов ✨
         </footer>
     </div>
 
-    <!-- Модальное окно раскрытого подарка (чтобы никто не подсмотрел) -->
-    <div id="reveal-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 bg-black/75 backdrop-blur-md">
-        <div class="reveal-card-anim glass-card rounded-[2rem] w-full max-w-sm p-7 text-center border-2 border-amber-300/40 relative overflow-hidden">
-            <div class="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-amber-400/20 blur-2xl"></div>
-            <div class="absolute -bottom-12 -left-12 w-32 h-32 rounded-full bg-emerald-400/20 blur-2xl"></div>
-
-            <div class="text-4xl mb-2">🎁</div>
-            <p class="text-xs uppercase tracking-[0.2em] text-amber-200/85 font-semibold">
-                <span id="reveal-giver"></span>, ты даришь подарок:
-            </p>
-            <div class="my-5 py-4 px-3 rounded-2xl bg-[#fffbeb] border-2 border-amber-400/80 shadow-inner">
-                <span id="reveal-target" class="font-serif-holiday italic font-bold text-4xl text-rose-800 block leading-tight"></span>
+    <!-- ========================================================= -->
+    <!-- РЕЖИМ 2: УЧАСТНИЦА (когда в ссылке есть #d=...)           -->
+    <!-- ========================================================= -->
+    <div id="participant-view" class="hidden app-shell flex flex-col items-center justify-between max-w-2xl mx-auto">
+        <header class="w-full text-center mb-6">
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-200/90 bg-white/5 border border-amber-300/20 rounded-full px-3.5 py-1 mb-2.5 backdrop-blur-md">
+                <span>🎅</span>
+                <span>Тайный Санта</span>
+                <span>✨</span>
             </div>
-            <p class="text-xs text-slate-300 mb-5">
-                Запомни имя (или сделай скриншот) и передай телефон следующей участнице!
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight title-holiday leading-tight">
+                Привет, <span id="greeting-name"></span>!
+            </h1>
+            <p id="participant-subtitle" class="text-slate-200/90 text-sm sm:text-base mt-3 max-w-md mx-auto leading-relaxed">
+                Нажми на любую новогоднюю коробку, чтобы узнать, кому ты даришь подарок
             </p>
-            <button id="btn-hide-next" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-bold text-sm shadow-lg active:scale-95 transition">
-                Скрыть и передать следующему
+        </header>
+
+        <!-- Сцена с коробками (n - 1) -->
+        <main class="w-full flex-1 flex flex-col items-center justify-center my-4">
+            <div id="boxes-stage" class="gift-stage w-full flex flex-wrap justify-center gap-7 sm:gap-9 items-center py-2">
+                <!-- Коробки генерируются динамически -->
+            </div>
+
+            <!-- Карточка результата (появляется после открытия или при повторном заходе) -->
+            <div id="revealed-card" class="hidden reveal-card-anim glass-card rounded-[2rem] w-full max-w-sm p-7 text-center border-2 border-amber-300/45 relative overflow-hidden">
+                <div class="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-amber-400/20 blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-12 w-32 h-32 rounded-full bg-emerald-400/20 blur-2xl pointer-events-none"></div>
+
+                <div class="text-5xl mb-3">🎁</div>
+                <p class="text-xs uppercase tracking-[0.18em] text-amber-200/90 font-semibold">
+                    Ты даришь подарок для:
+                </p>
+                <div class="my-5 py-5 px-4 rounded-2xl bg-[#fffbeb] border-2 border-amber-400/80 shadow-inner">
+                    <span id="receiver-name" class="font-serif-holiday italic font-bold text-4xl sm:text-5xl text-rose-800 block leading-tight"></span>
+                </div>
+                <div class="mt-4 rounded-2xl bg-amber-400/15 border border-amber-300/45 px-4 py-3 text-amber-100 shadow-lg backdrop-blur-md">
+                    <p class="text-xs sm:text-sm font-semibold leading-snug">
+                        📸 Сделай скриншот, чтобы не забыть, кому дарить подарок!
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="w-full text-center pt-6 pb-2">
+            <button
+                id="btn-create-own"
+                class="text-xs text-slate-400 hover:text-amber-200 underline underline-offset-4 transition py-2 px-4"
+            >
+                Создать свою жеребьёвку
             </button>
-        </div>
-    </div>
-
-    <!-- Модальное окно редактирования участниц -->
-    <div id="edit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 bg-black/75 backdrop-blur-md">
-        <div class="glass-card rounded-3xl w-full max-w-sm p-6">
-            <div class="flex items-center justify-between mb-3">
-                <h2 class="text-xl font-bold text-amber-200">Участницы</h2>
-                <button id="btn-close-edit" class="w-8 h-8 rounded-full bg-white/10 text-slate-200 flex items-center justify-center text-lg leading-none">&times;</button>
-            </div>
-            <p class="text-xs text-slate-300 mb-3">
-                Введите имена (по одному на строке, минимум 2 участницы). После сохранения жеребьёвка обновится.
-            </p>
-            <textarea id="names-input" rows="5" class="w-full rounded-2xl bg-black/40 border border-white/20 p-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 mb-4" placeholder="Аиза&#10;Мереке&#10;Салтанат"></textarea>
-            <div class="grid grid-cols-2 gap-2.5">
-                <button id="btn-cancel-edit" class="py-2.5 rounded-2xl bg-white/10 text-slate-200 text-sm font-medium">Отмена</button>
-                <button id="btn-save-edit" class="py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-stone-950 text-sm font-bold shadow-lg active:scale-95 transition">Сохранить</button>
-            </div>
-        </div>
+        </footer>
     </div>
 
     <script>
-        const STORAGE_KEY = 'secret_santa_xmas_v2';
+        // ================================
+        // Утилиты UTF-8 Base64 (URL-safe)
+        // ================================
+        function encodePayload(obj) {
+            const json = JSON.stringify(obj);
+            const bytes = new TextEncoder().encode(json);
+            let binary = '';
+            bytes.forEach(b => binary += String.fromCharCode(b));
+            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
 
-        const BOX_THEMES = [
-            { id: 'theme-ruby', pattern: 'wrap-pattern-stripes', isSilver: false },
-            { id: 'theme-emerald', pattern: 'wrap-pattern-dots', isSilver: false },
-            { id: 'theme-sapphire', pattern: 'wrap-pattern-stripes', isSilver: true },
-            { id: 'theme-amber', pattern: 'wrap-pattern-dots', isSilver: false },
-            { id: 'theme-plum', pattern: 'wrap-pattern-stripes', isSilver: false }
-        ];
+        function decodePayload(encoded) {
+            try {
+                let base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+                while (base64.length % 4) base64 += '=';
+                const binary = atob(base64);
+                const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+                const json = new TextDecoder().decode(bytes);
+                const data = JSON.parse(json);
+                if (data && typeof data.g === 'string' && typeof data.r === 'string' && Number.isInteger(data.n) && data.n >= 2) {
+                    return data;
+                }
+            } catch (e) {
+                return null;
+            }
+            return null;
+        }
 
-        // Состояние игры
-        let state = {
-            participants: ['Аиза', 'Мереке', 'Салтанат'],
-            assignments: {},      // { "Аиза": "Салтанат", ... } (валидный derangement)
-            completedGivers: [],  // Кто уже вытянул подарок
-            claimedTargets: [],   // Кого уже вытянули
-            activeChooser: null   // Кто выбирает прямо сейчас
-        };
+        function getHashPayload() {
+            const hash = window.location.hash || '';
+            if (!hash.startsWith('#d=')) return null;
+            const token = hash.slice(3).trim();
+            if (!token) return null;
+            const data = decodePayload(token);
+            return data ? { token, data } : null;
+        }
 
-        const choosersList = document.getElementById('choosers-list');
-        const boxesStage = document.getElementById('boxes-stage');
-        const boxesSubtitle = document.getElementById('boxes-subtitle');
-        const progressText = document.getElementById('progress-text');
-        const chooserHint = document.getElementById('chooser-hint');
-        const revealModal = document.getElementById('reveal-modal');
-        const revealGiver = document.getElementById('reveal-giver');
-        const revealTarget = document.getElementById('reveal-target');
-        const editModal = document.getElementById('edit-modal');
-        const namesInput = document.getElementById('names-input');
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>'"]/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[m]));
+        }
 
-        // Перемешивание Фишера-Йейтса
+        // ================================
+        // Перемешивание без самоповторов
+        // ================================
         function shuffle(arr) {
             const copy = [...arr];
             for (let i = copy.length - 1; i > 0; i--) {
@@ -483,189 +516,36 @@
             return copy;
         }
 
-        // Генерация строгого derangement (никто не дарит подарок сам себе)
-        function generateDerangement(names) {
-            const n = names.length;
-            if (n < 2) return {};
-            // Для 2 и более используем циклический сдвиг перемешанного массива — 100% гарантия без тупиков
+        // Циклический сдвиг перемешанного массива — 100% валидный derangement
+        function generateDerangementPairs(names) {
             const shuffled = shuffle(names);
-            const map = {};
-            for (let i = 0; i < n; i++) {
-                map[shuffled[i]] = shuffled[(i + 1) % n];
-            }
-            return map;
+            return shuffled.map((giver, i) => ({
+                giver,
+                receiver: shuffled[(i + 1) % shuffled.length]
+            }));
         }
 
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (e) {}
-        }
+        // ================================
+        // Цветовые темы коробок
+        // ================================
+        const BOX_THEMES = [
+            { id: 'theme-ruby', pattern: 'wrap-pattern-stripes', isSilver: false },
+            { id: 'theme-emerald', pattern: 'wrap-pattern-dots', isSilver: false },
+            { id: 'theme-sapphire', pattern: 'wrap-pattern-stripes', isSilver: true },
+            { id: 'theme-amber', pattern: 'wrap-pattern-dots', isSilver: false },
+            { id: 'theme-plum', pattern: 'wrap-pattern-stripes', isSilver: false }
+        ];
 
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return false;
-                const parsed = JSON.parse(raw);
-                if (Array.isArray(parsed.participants) && parsed.participants.length >= 2) {
-                    state = parsed;
-                    return true;
-                }
-            } catch (e) {}
-            return false;
-        }
-
-        function resetGame() {
-            state.assignments = generateDerangement(state.participants);
-            state.completedGivers = [];
-            state.claimedTargets = [];
-            state.activeChooser = null;
-            saveState();
-            renderAll();
-        }
-
-        function escapeHtml(str) {
-            return String(str).replace(/[&<>'"]/g, m => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-            }[m]));
-        }
-
-        // Отрисовка кнопок "Кто сейчас выбирает?"
-        function renderChoosers() {
-            choosersList.innerHTML = '';
-            const total = state.participants.length;
-            const doneCount = state.completedGivers.length;
-
-            progressText.textContent = doneCount === total
-                ? 'Жеребьёвка завершена!'
-                : `Готово: ${doneCount} из ${total}`;
-
-            chooserHint.textContent = doneCount === total
-                ? 'Все получили имена 🎉'
-                : state.activeChooser
-                    ? `Сейчас тянет: ${state.activeChooser}`
-                    : 'Нажми на своё имя';
-
-            state.participants.forEach(person => {
-                const isDone = state.completedGivers.includes(person);
-                const isActive = state.activeChooser === person;
-
-                const btn = document.createElement('button');
-                btn.className = `chooser-pill text-sm px-4 py-2 rounded-full flex items-center gap-1.5 ${
-                    isDone ? 'done cursor-default' : isActive ? 'active' : 'text-slate-100 hover:bg-white/10'
-                }`;
-                btn.innerHTML = isDone
-                    ? `<span>✓</span><span>${escapeHtml(person)}</span>`
-                    : `<span>${escapeHtml(person)}</span>`;
-
-                if (!isDone) {
-                    btn.addEventListener('click', () => {
-                        state.activeChooser = isActive ? null : person;
-                        saveState();
-                        renderAll();
-                    });
-                }
-                choosersList.appendChild(btn);
-            });
-        }
-
-        // Отрисовка новогодних коробок (динамически меньше, когда выбран человек!)
-        function renderBoxes() {
-            boxesStage.innerHTML = '';
-            const doneCount = state.completedGivers.length;
-            const total = state.participants.length;
-
-            // Все участники уже вытянули
-            if (doneCount >= total) {
-                boxesSubtitle.textContent = '';
-                boxesStage.innerHTML = `
-                    <div class="glass-card rounded-3xl p-7 text-center max-w-sm border border-amber-300/30">
-                        <div class="text-5xl mb-3">🎅🎄</div>
-                        <h3 class="text-xl font-bold text-amber-200 mb-2">Все подарки распределены!</h3>
-                        <p class="text-xs text-slate-300 leading-relaxed">
-                            Никто не вытянул сам себя. Счастливого Нового года и приятных сюрпризов!
-                        </p>
-                    </div>
-                `;
-                return;
-            }
-
-            // Никто ещё не выбран
-            if (!state.activeChooser) {
-                const leftCount = total - doneCount;
-                boxesSubtitle.textContent = `Сначала нажми своё имя сверху. Свободных коробок: ${leftCount}`;
-
-                // Показываем закрытые коробки как тизер (без раскрытия, пока не выберут имя)
-                for (let i = 0; i < leftCount; i++) {
-                    const boxEl = createGiftBoxElement(i, true);
-                    boxEl.addEventListener('click', () => {
-                        // Мягко подсказываем выбрать имя сверху
-                        boxesSubtitle.innerHTML = `<span class="text-amber-300 font-bold">↑ Сначала выбери, кто сейчас тянет!</span>`;
-                    });
-                    boxesStage.appendChild(boxEl);
-                }
-                return;
-            }
-
-            // Когда выбрана конкретная участница:
-            // Показываем ТОЛЬКО свободные цели КРОМЕ её собственного имени!
-            const availableTargets = state.participants.filter(
-                name => name !== state.activeChooser && !state.claimedTargets.includes(name)
-            );
-
-            // Текст-подсказка о точном количестве коробок
-            const countWord = availableTargets.length === 1
-                ? 'коробка'
-                : availableTargets.length < 5 ? 'коробки' : 'коробок';
-            boxesSubtitle.innerHTML = `<span class="text-amber-200 font-semibold">${escapeHtml(state.activeChooser)}</span>, выбери любую из <span class="text-white font-bold">${availableTargets.length} ${countWord}</span>:`;
-
-            // Визуально перемешиваем порядок коробок
-            const visualBoxes = shuffle(availableTargets);
-
-            visualBoxes.forEach((visualTarget, idx) => {
-                const boxEl = createGiftBoxElement(idx, false);
-                boxEl.addEventListener('click', () => {
-                    // Защита от повторного клика
-                    if (boxEl.classList.contains('opening')) return;
-                    boxEl.classList.add('opening');
-
-                    // Гарантированный победитель по предварительному валидному derangement,
-                    // чтобы никто никогда не остался в тупике на последнем шаге
-                    const assignedTarget = state.assignments[state.activeChooser];
-
-                    const rect = boxEl.getBoundingClientRect();
-                    launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 70);
-
-                    setTimeout(() => {
-                        revealGiver.textContent = state.activeChooser;
-                        revealTarget.textContent = assignedTarget;
-                        revealModal.classList.remove('hidden');
-
-                        // Отмечаем ход выполненным
-                        if (!state.completedGivers.includes(state.activeChooser)) {
-                            state.completedGivers.push(state.activeChooser);
-                        }
-                        if (!state.claimedTargets.includes(assignedTarget)) {
-                            state.claimedTargets.push(assignedTarget);
-                        }
-                        saveState();
-                    }, 480);
-                });
-                boxesStage.appendChild(boxEl);
-            });
-        }
-
-        // Создание красивой новогодней 3D-коробки
-        function createGiftBoxElement(index, isLocked) {
+        function createGiftBoxElement(index) {
             const theme = BOX_THEMES[index % BOX_THEMES.length];
-            const bowGradId = `bowGrad-${index}-${Math.floor(Math.random() * 1000)}`;
+            const bowGradId = `bowGrad-${index}-${Math.floor(Math.random() * 10000)}`;
 
             const card = document.createElement('div');
-            card.className = `gift-box-card ${theme.id} ${isLocked ? 'opacity-70 scale-95' : ''} w-[142px] sm:w-[168px] pt-8 select-none`;
+            card.className = `gift-box-card ${theme.id} w-[142px] sm:w-[168px] pt-8 select-none`;
             card.setAttribute('role', 'button');
+            card.setAttribute('aria-label', `Новогодняя коробка ${index + 1}`);
 
             card.innerHTML = `
-                <!-- Пышный праздничный бант и крышка -->
                 <div class="gift-lid relative z-20 flex flex-col items-center">
                     <svg class="w-24 h-12 -mb-3 drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)]" viewBox="0 0 120 60">
                         <defs>
@@ -676,13 +556,10 @@
                                 }
                             </linearGradient>
                         </defs>
-                        <!-- Ленты хвостики -->
                         <path d="M55 38 L 32 56 L 44 56 L 58 42 Z" fill="url(#${bowGradId})" opacity="0.9"/>
                         <path d="M65 38 L 88 56 L 76 56 L 62 42 Z" fill="url(#${bowGradId})" opacity="0.9"/>
-                        <!-- Петли банта -->
                         <path d="M60 38 C 36 2, 2 6, 14 35 C 22 50, 48 44, 60 38 Z" fill="url(#${bowGradId})" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
                         <path d="M60 38 C 84 2, 118 6, 106 35 C 98 50, 72 44, 60 38 Z" fill="url(#${bowGradId})" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
-                        <!-- Узел -->
                         <circle cx="60" cy="37" r="9.5" fill="url(#${bowGradId})" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/>
                     </svg>
                     <div class="box-lid w-full h-9 rounded-xl relative overflow-hidden flex items-center justify-center shadow-lg">
@@ -691,63 +568,256 @@
                     </div>
                 </div>
 
-                <!-- Корпус коробки с обёрточной бумагой -->
                 <div class="box-body ${theme.pattern} relative z-10 w-[92%] mx-auto h-32 sm:h-36 -mt-1 rounded-b-2xl flex items-center justify-center overflow-hidden">
                     <div class="ribbon absolute inset-y-0 w-6 shadow-md"></div>
                     <div class="ribbon absolute inset-x-0 h-5 shadow-sm"></div>
-
-                    <!-- Декор: снежинки -->
                     <span class="absolute top-2.5 left-2.5 text-white/30 text-xs">❄</span>
                     <span class="absolute bottom-2.5 right-2.5 text-white/30 text-xs">❄</span>
-
-                    <!-- Подарочная бирка по центру -->
                     <div class="relative z-20 bg-[#fffbeb] border-2 border-amber-300 rounded-xl px-3.5 py-2 shadow-lg flex flex-col items-center">
                         <span class="text-xl sm:text-2xl font-extrabold text-rose-800 leading-none">?</span>
-                        <span class="text-[9px] font-bold uppercase tracking-wider text-amber-800 mt-0.5">
-                            ${isLocked ? 'Закрыто' : 'Открыть'}
-                        </span>
+                        <span class="text-[9px] font-bold uppercase tracking-wider text-amber-800 mt-0.5">Открыть</span>
                     </div>
                 </div>
             `;
             return card;
         }
 
-        function renderAll() {
-            renderChoosers();
-            renderBoxes();
+        // ================================
+        // Копирование в буфер (совместимость iOS / iframe)
+        // ================================
+        async function copyText(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                } catch (e) {}
+            }
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            let ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            return ok;
         }
 
-        // Кнопка "Скрыть и передать следующему"
-        document.getElementById('btn-hide-next').addEventListener('click', () => {
-            revealModal.classList.add('hidden');
-            state.activeChooser = null;
-            saveState();
-            renderAll();
+        // ================================
+        // Состояние организатора
+        // ================================
+        const organizerView = document.getElementById('organizer-view');
+        const participantView = document.getElementById('participant-view');
+        const participantsInput = document.getElementById('participants-input');
+        const participantsCount = document.getElementById('participants-count');
+        const organizerError = document.getElementById('organizer-error');
+        const linksSection = document.getElementById('links-section');
+        const linksList = document.getElementById('links-list');
+        const btnToggleSpoilers = document.getElementById('btn-toggle-spoilers');
+
+        let currentPairs = [];
+        let showSpoilers = false;
+
+        function getCleanNames() {
+            const raw = participantsInput.value.split('\n').map(s => s.trim()).filter(Boolean);
+            return [...new Set(raw)];
+        }
+
+        function updateCountLabel() {
+            const n = getCleanNames().length;
+            const word = n === 1 ? 'участница' : (n >= 2 && n <= 4 ? 'участницы' : 'участниц');
+            participantsCount.textContent = `${n} ${word}`;
+        }
+
+        participantsInput.addEventListener('input', updateCountLabel);
+
+        function generateAndRenderLinks() {
+            const names = getCleanNames();
+            if (names.length < 2) {
+                organizerError.textContent = 'Нужно минимум 2 разных имени (каждое с новой строки).';
+                organizerError.classList.remove('hidden');
+                return;
+            }
+            organizerError.classList.add('hidden');
+            currentPairs = generateDerangementPairs(names);
+            // Для удобства организатора сортируем список карточек по исходному порядку
+            const orderMap = new Map(names.map((name, i) => [name, i]));
+            currentPairs.sort((a, b) => orderMap.get(a.giver) - orderMap.get(b.giver));
+            showSpoilers = false;
+            btnToggleSpoilers.textContent = 'Показать, кто кому выпал';
+            renderLinksList();
+            linksSection.classList.remove('hidden');
+            linksSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function renderLinksList() {
+            const total = currentPairs.length;
+            const baseUrl = window.location.origin + window.location.pathname;
+            linksList.innerHTML = '';
+
+            currentPairs.forEach(pair => {
+                const payload = { g: pair.giver, r: pair.receiver, n: total };
+                const url = `${baseUrl}#d=${encodePayload(payload)}`;
+                const shareMsg = `Привет, ${pair.giver}! 🎄 Это твоя личная ссылка для Тайного Санты. Нажми, выбери любую новогоднюю коробку и узнай, кому ты даришь подарок:\n${url}`;
+                const waUrl = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
+
+                const card = document.createElement('div');
+                card.className = 'bg-white/5 border border-white/12 rounded-2xl p-3.5 flex flex-col gap-3';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 text-stone-950 font-extrabold text-sm flex items-center justify-center shrink-0">
+                                ${escapeHtml(pair.giver.charAt(0).toUpperCase())}
+                            </span>
+                            <div class="min-w-0">
+                                <div class="font-bold text-sm sm:text-base text-white truncate">${escapeHtml(pair.giver)}</div>
+                                <div class="text-[11px] ${showSpoilers ? 'text-amber-300 font-medium' : 'text-slate-400'}">
+                                    ${showSpoilers ? `Дарит → ${escapeHtml(pair.receiver)}` : 'Получатель скрыт 🔒'}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" class="btn-copy flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-xs font-semibold transition active:scale-95">
+                            <span>📋</span>
+                            <span class="copy-label">Копировать ссылку</span>
+                        </button>
+                        <button type="button" class="btn-send flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-semibold transition active:scale-95 shadow-md">
+                            <span>💬</span>
+                            <span>Отправить</span>
+                        </button>
+                    </div>
+                `;
+
+                const copyBtn = card.querySelector('.btn-copy');
+                const copyLabel = card.querySelector('.copy-label');
+                copyBtn.addEventListener('click', async () => {
+                    const ok = await copyText(url);
+                    if (ok) {
+                        copyLabel.textContent = 'Скопировано!';
+                        copyBtn.classList.add('border-emerald-400/60', 'bg-emerald-900/40');
+                        setTimeout(() => {
+                            copyLabel.textContent = 'Копировать ссылку';
+                            copyBtn.classList.remove('border-emerald-400/60', 'bg-emerald-900/40');
+                        }, 2000);
+                    }
+                });
+
+                card.querySelector('.btn-send').addEventListener('click', async () => {
+                    if (navigator.share) {
+                        try {
+                            await navigator.share({
+                                title: 'Тайный Санта — Жеребьёвка',
+                                text: shareMsg
+                            });
+                            return;
+                        } catch (e) {
+                            if (e && e.name === 'AbortError') return;
+                        }
+                    }
+                    window.open(waUrl, '_blank', 'noopener,noreferrer');
+                });
+
+                linksList.appendChild(card);
+            });
+        }
+
+        document.getElementById('btn-generate').addEventListener('click', generateAndRenderLinks);
+        document.getElementById('btn-reshuffle').addEventListener('click', generateAndRenderLinks);
+        btnToggleSpoilers.addEventListener('click', () => {
+            showSpoilers = !showSpoilers;
+            btnToggleSpoilers.textContent = showSpoilers ? 'Скрыть, кто кому выпал' : 'Показать, кто кому выпал';
+            renderLinksList();
         });
 
-        // Сброс
-        document.getElementById('btn-reset').addEventListener('click', () => {
-            resetGame();
+        // ================================
+        // Режим участницы
+        // ================================
+        function renderParticipantMode(token, data) {
+            const greetingName = document.getElementById('greeting-name');
+            const subtitle = document.getElementById('participant-subtitle');
+            const boxesStage = document.getElementById('boxes-stage');
+            const revealedCard = document.getElementById('revealed-card');
+            const receiverName = document.getElementById('receiver-name');
+
+            greetingName.textContent = data.g;
+            receiverName.textContent = data.r;
+
+            const storageKey = `santa_opened_${token}`;
+            let alreadyOpened = false;
+            try {
+                alreadyOpened = localStorage.getItem(storageKey) === '1';
+            } catch (e) {}
+
+            if (alreadyOpened) {
+                boxesStage.classList.add('hidden');
+                revealedCard.classList.remove('hidden');
+                subtitle.textContent = 'Твоя новогодняя коробочка уже открыта:';
+                return;
+            }
+
+            revealedCard.classList.add('hidden');
+            boxesStage.classList.remove('hidden');
+            boxesStage.innerHTML = '';
+
+            // Показываем (n - 1) закрытых новогодних коробок
+            const boxCount = Math.max(1, data.n - 1);
+            for (let i = 0; i < boxCount; i++) {
+                const boxEl = createGiftBoxElement(i);
+                boxEl.addEventListener('click', () => {
+                    if (boxEl.classList.contains('opening')) return;
+                    boxEl.classList.add('opening');
+
+                    // Плавно приглушаем остальные коробки
+                    Array.from(boxesStage.children).forEach(child => {
+                        if (child !== boxEl) {
+                            child.style.opacity = '0.25';
+                            child.style.pointerEvents = 'none';
+                        }
+                    });
+
+                    const rect = boxEl.getBoundingClientRect();
+                    launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 95);
+
+                    try {
+                        localStorage.setItem(storageKey, '1');
+                    } catch (e) {}
+
+                    setTimeout(() => {
+                        boxesStage.classList.add('hidden');
+                        subtitle.textContent = 'Поздравляем! Вот твой секрет на Новый год:';
+                        revealedCard.classList.remove('hidden');
+                    }, 520);
+                });
+                boxesStage.appendChild(boxEl);
+            }
+        }
+
+        document.getElementById('btn-create-own').addEventListener('click', () => {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+            routeView();
         });
 
-        // Редактирование участниц
-        document.getElementById('btn-edit').addEventListener('click', () => {
-            namesInput.value = state.participants.join('\n');
-            editModal.classList.remove('hidden');
-        });
-        const closeEdit = () => editModal.classList.add('hidden');
-        document.getElementById('btn-close-edit').addEventListener('click', closeEdit);
-        document.getElementById('btn-cancel-edit').addEventListener('click', closeEdit);
+        function routeView() {
+            const parsed = getHashPayload();
+            if (parsed) {
+                organizerView.classList.add('hidden');
+                participantView.classList.remove('hidden');
+                renderParticipantMode(parsed.token, parsed.data);
+            } else {
+                participantView.classList.add('hidden');
+                organizerView.classList.remove('hidden');
+                updateCountLabel();
+            }
+        }
 
-        document.getElementById('btn-save-edit').addEventListener('click', () => {
-            const cleaned = [...new Set(namesInput.value.split('\n').map(s => s.trim()).filter(Boolean))];
-            if (cleaned.length < 2) return;
-            state.participants = cleaned;
-            closeEdit();
-            resetGame();
-        });
+        window.addEventListener('hashchange', routeView);
 
-        // Снег на Canvas
+        // ================================
+        // Снег и конфетти на Canvas
+        // ================================
         const snowCanvas = document.getElementById('snow-canvas');
         const snowCtx = snowCanvas.getContext('2d');
         const confettiCanvas = document.getElementById('confetti-canvas');
@@ -765,7 +835,7 @@
         }
 
         function initSnow() {
-            snowflakes = Array.from({ length: 60 }, () => ({
+            snowflakes = Array.from({ length: 65 }, () => ({
                 x: Math.random() * window.innerWidth,
                 y: Math.random() * window.innerHeight,
                 r: Math.random() * 2.4 + 0.7,
@@ -791,11 +861,11 @@
             requestAnimationFrame(animateSnow);
         }
 
-        function launchConfetti(x, y, count = 60) {
+        function launchConfetti(x, y, count = 80) {
             const colors = ['#fde047', '#f59e0b', '#fb7185', '#34d399', '#60a5fa', '#ffffff'];
             for (let i = 0; i < count; i++) {
                 const angle = Math.random() * Math.PI * 2;
-                const velocity = Math.random() * 8 + 2.5;
+                const velocity = Math.random() * 8.5 + 2.5;
                 confetti.push({
                     x, y,
                     vx: Math.cos(angle) * velocity,
@@ -818,7 +888,7 @@
                 p.vy += 0.2;
                 p.vx *= 0.99;
                 p.rot += p.rotSpeed;
-                p.life -= 0.015;
+                p.life -= 0.014;
                 if (p.life <= 0) { confetti.splice(i, 1); continue; }
                 cCtx.save();
                 cCtx.translate(p.x, p.y);
@@ -837,8 +907,7 @@
             initSnow();
             animateSnow();
             animateConfetti();
-            if (!loadState()) resetGame();
-            else renderAll();
+            routeView();
         });
     </script>
 </body>
