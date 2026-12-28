@@ -6,19 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#070d18">
+    <meta name="theme-color" content="#061411">
     <title>Тайный Санта — Жеребьёвка</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Современные шрифты -->
+    <!-- Праздничные кириллические шрифты -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 
     <style>
-        /* Базовые настройки для iOS Safari */
         :root {
             --safe-top: env(safe-area-inset-top, 0px);
             --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -28,7 +27,7 @@
 
         * {
             -webkit-tap-highlight-color: transparent;
-            touch-action: manipulation; /* Отключает задержку и зум при двойном тапе на iOS */
+            touch-action: manipulation;
         }
 
         html, body {
@@ -37,24 +36,99 @@
             min-height: 100dvh;
             width: 100%;
             overflow-x: hidden;
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Montserrat", sans-serif;
-            background-color: #050a12;
+            font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+            background-color: #05110e;
             color: #f8fafc;
         }
 
-        /* Премиальный глубокий зимний фон с тёплым золотым свечением */
-        .bg-winter {
+        .font-script {
+            font-family: 'Marck Script', cursive;
+        }
+        .font-serif-holiday {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* Глубокий хвойно-полуночный фон с золотым боке */
+        .bg-christmas {
             position: fixed;
             inset: 0;
             z-index: 0;
             background:
-                radial-gradient(circle at 18% 12%, rgba(245, 158, 11, 0.16) 0%, transparent 42%),
-                radial-gradient(circle at 82% 18%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 50% 90%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
-                linear-gradient(165deg, #07101f 0%, #091722 48%, #040912 100%);
+                radial-gradient(circle at 15% 15%, rgba(251, 191, 36, 0.16) 0%, transparent 40%),
+                radial-gradient(circle at 85% 22%, rgba(225, 29, 72, 0.15) 0%, transparent 42%),
+                radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.18) 0%, transparent 50%),
+                radial-gradient(circle at 72% 72%, rgba(245, 158, 11, 0.1) 0%, transparent 35%),
+                linear-gradient(165deg, #071915 0%, #051214 48%, #040914 100%);
         }
 
-        /* Фоновый canvas для мягкого снега и конфетти */
+        /* Мягкие боке-огни */
+        .bokeh {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(28px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.45;
+            animation: bokehDrift 10s ease-in-out infinite alternate;
+        }
+        @keyframes bokehDrift {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+            100% { transform: translate(12px, -16px) scale(1.15); opacity: 0.55; }
+        }
+
+        /* Гирлянда вверху экрана */
+        .garland-wrap {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 46px;
+            z-index: 20;
+            pointer-events: none;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            padding-top: var(--safe-top);
+            overflow: hidden;
+        }
+        .garland-wire {
+            position: absolute;
+            top: calc(4px + var(--safe-top));
+            left: -10px;
+            right: -10px;
+            height: 22px;
+            border-bottom: 1.5px solid rgba(255, 255, 255, 0.22);
+            border-radius: 50%;
+        }
+        .bulb {
+            width: 9px;
+            height: 13px;
+            border-radius: 50% 50% 60% 60%;
+            margin-top: 12px;
+            position: relative;
+            animation: twinkle 2.2s infinite ease-in-out;
+        }
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 2px;
+            width: 5px;
+            height: 4px;
+            background: #334155;
+            border-radius: 1px;
+        }
+        .bulb-gold { background: #fde047; box-shadow: 0 0 12px 3px rgba(253, 224, 71, 0.75); }
+        .bulb-red { background: #fb7185; box-shadow: 0 0 12px 3px rgba(244, 63, 94, 0.75); animation-delay: 0.7s; }
+        .bulb-green { background: #34d399; box-shadow: 0 0 12px 3px rgba(52, 211, 153, 0.75); animation-delay: 1.4s; }
+        .bulb-warm { background: #fed7aa; box-shadow: 0 0 12px 3px rgba(251, 146, 60, 0.75); animation-delay: 0.35s; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.45; transform: scale(0.92); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* Холсты для снега и конфетти */
         #snow-canvas, #confetti-canvas {
             position: fixed;
             inset: 0;
@@ -63,57 +137,57 @@
             pointer-events: none;
         }
         #snow-canvas { z-index: 1; }
-        #confetti-canvas { z-index: 50; }
+        #confetti-canvas { z-index: 60; }
 
-        /* Контейнер с учётом safe-area на iPhone */
+        /* Оболочка с safe-area */
         .app-shell {
             position: relative;
             z-index: 10;
             min-height: 100dvh;
-            padding-top: calc(16px + var(--safe-top));
-            padding-bottom: calc(20px + var(--safe-bottom));
+            padding-top: calc(36px + var(--safe-top));
+            padding-bottom: calc(22px + var(--safe-bottom));
             padding-left: calc(16px + var(--safe-left));
             padding-right: calc(16px + var(--safe-right));
         }
 
-        /* Стиль Glassmorphism */
-        .glass-panel {
-            background: rgba(15, 23, 42, 0.55);
+        /* Glassmorphism с золотистой кромкой */
+        .glass-card {
+            background: rgba(8, 26, 22, 0.58);
             backdrop-filter: blur(22px) saturate(160%);
             -webkit-backdrop-filter: blur(22px) saturate(160%);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(253, 224, 71, 0.22);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
         }
 
-        .glass-pill {
+        .chooser-pill {
             background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.16);
             transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
-        .glass-pill.active {
-            background: linear-gradient(135deg, rgba(251, 191, 36, 0.95) 0%, rgba(217, 119, 6, 0.95) 100%);
-            color: #0b1120;
-            border-color: rgba(254, 243, 199, 0.85);
-            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+        .chooser-pill:active { transform: scale(0.95); }
+        .chooser-pill.active {
+            background: linear-gradient(135deg, #fde68a 0%, #f59e0b 60%, #d97706 100%);
+            color: #1c1917;
+            border-color: #fef3c7;
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
             font-weight: 700;
         }
+        .chooser-pill.done {
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(52, 211, 153, 0.3);
+            color: #a7f3d0;
+            opacity: 0.72;
+        }
 
-        /* Золотистый заголовок */
-        .title-gold {
-            background: linear-gradient(180deg, #fffbeb 0%, #fde68a 42%, #f59e0b 100%);
+        /* Золотой заголовок */
+        .title-holiday {
+            background: linear-gradient(180deg, #fffbeb 0%, #fde68a 45%, #f59e0b 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 6px 24px rgba(245, 158, 11, 0.25));
+            filter: drop-shadow(0 6px 22px rgba(245, 158, 11, 0.3));
         }
 
-        .font-serif-accent {
-            font-family: 'Playfair Display', Georgia, serif;
-        }
-
-        /* 3D подарочная коробка */
+        /* 3D Подарочные коробки */
         .gift-stage {
             perspective: 1100px;
         }
@@ -122,274 +196,281 @@
             position: relative;
             cursor: pointer;
             transform-style: preserve-3d;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
             user-select: none;
             -webkit-user-select: none;
+            animation: holidayFloat 3.8s ease-in-out infinite;
         }
+        .gift-box-card:nth-child(2) { animation-delay: 0.6s; }
+        .gift-box-card:nth-child(3) { animation-delay: 1.2s; }
+        .gift-box-card:nth-child(4) { animation-delay: 0.3s; }
 
-        /* Мягкое праздничное покачивание для закрытых коробок */
-        .gift-box-card:not(.opened) {
-            animation: gentleFloat 4.2s ease-in-out infinite;
-        }
-        .gift-box-card:nth-child(2):not(.opened) { animation-delay: 0.7s; }
-        .gift-box-card:nth-child(3):not(.opened) { animation-delay: 1.4s; }
-        .gift-box-card:nth-child(4):not(.opened) { animation-delay: 0.35s; }
-        .gift-box-card:nth-child(5):not(.opened) { animation-delay: 1.05s; }
-
-        @keyframes gentleFloat {
+        @keyframes holidayFloat {
             0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-6px) rotate(0.8deg); }
+            50% { transform: translateY(-7px) rotate(1deg); }
         }
-
+        .gift-box-card:hover {
+            animation-play-state: paused;
+            transform: translateY(-8px) scale(1.03);
+        }
         .gift-box-card:active {
-            transform: scale(0.95) !important;
+            transform: scale(0.94) !important;
         }
 
         /* Крышка коробки */
         .gift-lid {
-            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
             transform-origin: center bottom;
-            will-change: transform;
+        }
+        .gift-box-card.opening .gift-lid {
+            transform: translateY(-48px) rotate(-18deg) scale(0.92);
         }
 
-        .gift-box-card.opened .gift-lid {
-            transform: translateY(-34px) rotate(-11deg) scale(0.94);
+        /* Узоры на обёрточной бумаге */
+        .wrap-pattern-stripes {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.09) 0px,
+                rgba(255, 255, 255, 0.09) 8px,
+                transparent 8px,
+                transparent 18px
+            );
+        }
+        .wrap-pattern-dots {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.16) 2px, transparent 2px);
+            background-size: 16px 16px;
         }
 
-        /* Внутреннее свечение при открытии */
-        .gift-glow {
-            opacity: 0;
-            transition: opacity 0.55s ease;
-        }
-        .gift-box-card.opened .gift-glow {
-            opacity: 1;
-        }
-
-        /* Карточка с именем внутри коробки */
-        .reveal-plate {
-            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-        }
-
-        .gift-box-card.opened .reveal-plate {
-            transform: scale(1.04) translateY(-4px);
-            background: rgba(255, 251, 235, 0.96);
-            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45), 0 0 28px rgba(253, 224, 71, 0.35);
-        }
-
-        @keyframes popReveal {
-            0% { opacity: 0; transform: scale(0.65) translateY(10px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        .animate-pop {
-            animation: popReveal 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-
-        /* Анимация сброса/перемешивания */
-        .shuffling .gift-box-card {
-            animation: shakeShuffle 0.45s ease-in-out !important;
-        }
-        @keyframes shakeShuffle {
-            0%, 100% { transform: scale(1) rotate(0deg); }
-            25% { transform: scale(0.92) rotate(-5deg); }
-            50% { transform: scale(0.9) rotate(5deg); }
-            75% { transform: scale(0.95) rotate(-3deg); }
-        }
-
-        /* Цветовые темы 3D-коробок */
-        /* 1. Синяя с серебром */
-        .theme-blue .box-body {
-            background: linear-gradient(145deg, #2563eb 0%, #1d4ed8 45%, #0f1f5c 100%);
-            border: 1.5px solid rgba(191, 219, 254, 0.45);
-            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(15, 23, 42, 0.65);
-        }
-        .theme-blue .box-lid {
-            background: linear-gradient(145deg, #3b82f6 0%, #1e40af 100%);
-            border: 1.5px solid rgba(219, 234, 254, 0.55);
-        }
-        .theme-blue .ribbon {
-            background: linear-gradient(90deg, #94a3b8 0%, #f8fafc 45%, #cbd5e1 65%, #64748b 100%);
-        }
-        .theme-blue .revealed-name { color: #1e3a8a; }
-
-        /* 2. Фиолетовая с золотом */
-        .theme-purple .box-body {
-            background: linear-gradient(145deg, #9333ea 0%, #6b21a8 45%, #2e1065 100%);
-            border: 1.5px solid rgba(233, 213, 255, 0.45);
-            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(15, 23, 42, 0.65);
-        }
-        .theme-purple .box-lid {
-            background: linear-gradient(145deg, #a855f7 0%, #7e22ce 100%);
-            border: 1.5px solid rgba(243, 232, 255, 0.55);
-        }
-        .theme-purple .ribbon {
-            background: linear-gradient(90deg, #b45309 0%, #fef08a 45%, #f59e0b 70%, #92400e 100%);
-        }
-        .theme-purple .revealed-name { color: #581c87; }
-
-        /* 3. Оранжевая / терракотовая с золотом */
-        .theme-terracotta .box-body {
-            background: linear-gradient(145deg, #ea580c 0%, #c2410c 45%, #691f0a 100%);
-            border: 1.5px solid rgba(254, 215, 170, 0.45);
-            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(15, 23, 42, 0.65);
-        }
-        .theme-terracotta .box-lid {
-            background: linear-gradient(145deg, #f97316 0%, #c2410c 100%);
-            border: 1.5px solid rgba(255, 237, 213, 0.55);
-        }
-        .theme-terracotta .ribbon {
-            background: linear-gradient(90deg, #b45309 0%, #fef08a 45%, #fbbf24 70%, #92400e 100%);
-        }
-        .theme-terracotta .revealed-name { color: #9a3412; }
-
-        /* 4. Изумрудная с золотом (если добавят 4+ участниц) */
-        .theme-emerald .box-body {
-            background: linear-gradient(145deg, #059669 0%, #047857 45%, #022c22 100%);
-            border: 1.5px solid rgba(167, 243, 208, 0.45);
-            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(15, 23, 42, 0.65);
-        }
-        .theme-emerald .box-lid {
-            background: linear-gradient(145deg, #10b981 0%, #059669 100%);
-            border: 1.5px solid rgba(209, 250, 229, 0.55);
-        }
-        .theme-emerald .ribbon {
-            background: linear-gradient(90deg, #b45309 0%, #fef08a 45%, #f59e0b 70%, #92400e 100%);
-        }
-        .theme-emerald .revealed-name { color: #065f46; }
-
-        /* 5. Рубиновая с золотом */
+        /* Цветовые новогодние темы коробок */
         .theme-ruby .box-body {
-            background: linear-gradient(145deg, #e11d48 0%, #be123c 45%, #4c0519 100%);
+            background: linear-gradient(145deg, #be123c 0%, #9f1239 50%, #4c0519 100%);
             border: 1.5px solid rgba(254, 205, 211, 0.45);
-            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(15, 23, 42, 0.65);
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(0, 0, 0, 0.55);
         }
         .theme-ruby .box-lid {
-            background: linear-gradient(145deg, #f43f5e 0%, #be123c 100%);
+            background: linear-gradient(145deg, #e11d48 0%, #9f1239 100%);
             border: 1.5px solid rgba(255, 228, 230, 0.55);
         }
         .theme-ruby .ribbon {
-            background: linear-gradient(90deg, #b45309 0%, #fef08a 45%, #f59e0b 70%, #92400e 100%);
+            background: linear-gradient(90deg, #b45309 0%, #fef08a 48%, #f59e0b 75%, #92400e 100%);
         }
-        .theme-ruby .revealed-name { color: #881337; }
+
+        .theme-emerald .box-body {
+            background: linear-gradient(145deg, #047857 0%, #065f46 50%, #022c22 100%);
+            border: 1.5px solid rgba(167, 243, 208, 0.45);
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(0, 0, 0, 0.55);
+        }
+        .theme-emerald .box-lid {
+            background: linear-gradient(145deg, #10b981 0%, #047857 100%);
+            border: 1.5px solid rgba(209, 250, 229, 0.55);
+        }
+        .theme-emerald .ribbon {
+            background: linear-gradient(90deg, #b45309 0%, #fef08a 48%, #f59e0b 75%, #92400e 100%);
+        }
+
+        .theme-sapphire .box-body {
+            background: linear-gradient(145deg, #1d4ed8 0%, #1e3a8a 50%, #0f172a 100%);
+            border: 1.5px solid rgba(191, 219, 254, 0.45);
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(0, 0, 0, 0.55);
+        }
+        .theme-sapphire .box-lid {
+            background: linear-gradient(145deg, #3b82f6 0%, #1e40af 100%);
+            border: 1.5px solid rgba(219, 234, 254, 0.55);
+        }
+        .theme-sapphire .ribbon {
+            background: linear-gradient(90deg, #64748b 0%, #f8fafc 48%, #cbd5e1 75%, #475569 100%);
+        }
+
+        .theme-amber .box-body {
+            background: linear-gradient(145deg, #d97706 0%, #b45309 50%, #451a03 100%);
+            border: 1.5px solid rgba(254, 243, 199, 0.45);
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(0, 0, 0, 0.55);
+        }
+        .theme-amber .box-lid {
+            background: linear-gradient(145deg, #f59e0b 0%, #b45309 100%);
+            border: 1.5px solid rgba(254, 243, 199, 0.55);
+        }
+        .theme-amber .ribbon {
+            background: linear-gradient(90deg, #7f1d1d 0%, #ef4444 48%, #dc2626 75%, #450a0a 100%);
+        }
+
+        .theme-plum .box-body {
+            background: linear-gradient(145deg, #7e22ce 0%, #581c87 50%, #2e1065 100%);
+            border: 1.5px solid rgba(233, 213, 255, 0.45);
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 18px 36px rgba(0, 0, 0, 0.55);
+        }
+        .theme-plum .box-lid {
+            background: linear-gradient(145deg, #a855f7 0%, #7e22ce 100%);
+            border: 1.5px solid rgba(243, 232, 255, 0.55);
+        }
+        .theme-plum .ribbon {
+            background: linear-gradient(90deg, #b45309 0%, #fef08a 48%, #f59e0b 75%, #92400e 100%);
+        }
+
+        /* Карточка раскрытия имени */
+        @keyframes cardPop {
+            0% { opacity: 0; transform: scale(0.75) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .reveal-card-anim {
+            animation: cardPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
     </style>
 </head>
 <body>
-    <!-- Фон и эффекты -->
-    <div class="bg-winter"></div>
+    <!-- Фон и золотое боке -->
+    <div class="bg-christmas"></div>
+    <div class="bokeh w-40 h-40 bg-amber-400/40 top-24 -left-10"></div>
+    <div class="bokeh w-48 h-48 bg-rose-500/30 top-56 -right-12" style="animation-delay: 2s;"></div>
+    <div class="bokeh w-44 h-44 bg-emerald-400/30 bottom-16 left-12" style="animation-delay: 4s;"></div>
+
+    <!-- Новогодняя гирлянда -->
+    <div class="garland-wrap" aria-hidden="true">
+        <div class="garland-wire"></div>
+        <div class="bulb bulb-gold"></div>
+        <div class="bulb bulb-red"></div>
+        <div class="bulb bulb-green"></div>
+        <div class="bulb bulb-warm"></div>
+        <div class="bulb bulb-gold"></div>
+        <div class="bulb bulb-red"></div>
+        <div class="bulb bulb-green"></div>
+        <div class="bulb bulb-warm"></div>
+        <div class="bulb bulb-gold"></div>
+        <div class="bulb bulb-red"></div>
+    </div>
+
+    <!-- Холсты -->
     <canvas id="snow-canvas"></canvas>
     <canvas id="confetti-canvas"></canvas>
 
-    <!-- Основная оболочка -->
-    <div class="app-shell flex flex-col items-center justify-between max-w-4xl mx-auto">
-
-        <!-- Верхняя панель с настройками -->
-        <div class="w-full flex items-center justify-between mb-4">
-            <div class="flex items-center gap-2 text-xs font-medium text-amber-200/85 bg-white/5 border border-white/10 rounded-full px-3 py-1.5 backdrop-blur-md">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span id="status-badge">Готово к жеребьёвке</span>
-            </div>
-
-            <button id="btn-settings" aria-label="Настройки участниц" class="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-amber-100 hover:text-white active:scale-90 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                </svg>
-            </button>
-        </div>
+    <!-- Основное приложение -->
+    <div class="app-shell flex flex-col items-center justify-between max-w-3xl mx-auto">
 
         <!-- Заголовок -->
-        <header class="text-center mb-6">
-            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight title-gold leading-tight">
+        <header class="w-full text-center mb-5">
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-200/90 bg-white/5 border border-amber-300/20 rounded-full px-3.5 py-1 mb-2.5 backdrop-blur-md">
+                <span>🎄</span>
+                <span id="progress-text">Жеребьёвка</span>
+                <span>✨</span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight title-holiday leading-tight">
                 Тайный Санта
             </h1>
-            <p class="font-serif-accent italic text-amber-100/80 text-lg sm:text-xl mt-1">
-                Новогодняя жеребьёвка
+            <p class="font-script text-2xl sm:text-3xl text-amber-100/85 mt-0.5">
+                волшебный обмен подарками
             </p>
         </header>
 
-        <!-- Переключатель «Кто сейчас выбирает?» -->
-        <section class="w-full max-w-xl glass-panel rounded-3xl p-3.5 sm:p-4 mb-7">
-            <div class="flex items-center justify-between px-1 mb-2.5">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">
-                    Кто сейчас выбирает?
+        <!-- Шаг 1: Кто сейчас выбирает? -->
+        <section class="w-full glass-card rounded-3xl p-4 sm:p-5 mb-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-200">
+                    1. Кто сейчас выбирает?
                 </span>
-                <span class="text-[11px] text-amber-200/80">
-                    Защита от выпадения себя
+                <span id="chooser-hint" class="text-[11px] text-slate-300">
+                    Выбери своё имя
                 </span>
             </div>
-            <div id="selector-pills" class="flex flex-wrap gap-2">
-                <!-- Генерируется JS -->
+            <div id="choosers-list" class="flex flex-wrap gap-2">
+                <!-- Кнопки участниц -->
             </div>
         </section>
 
-        <!-- Подарочные 3D-коробки -->
-        <main id="boxes-container" class="gift-stage w-full max-w-3xl grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-6 justify-items-center items-center mb-8">
-            <!-- Генерируется JS -->
-        </main>
-
-        <!-- Нижняя панель действий -->
-        <footer class="w-full max-w-md glass-panel rounded-3xl p-3 flex flex-col gap-2.5">
-            <div class="grid grid-cols-2 gap-2.5">
-                <button id="btn-shuffle" class="flex items-center justify-center gap-2 bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-slate-950 font-bold text-sm py-3 px-4 rounded-2xl shadow-lg shadow-amber-500/20 active:scale-95 transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-                    </svg>
-                    <span>Перемешать заново</span>
-                </button>
-
-                <button id="btn-toggle-all" class="flex items-center justify-center gap-2 glass-pill text-slate-100 font-semibold text-sm py-3 px-4 rounded-2xl active:scale-95 transition">
-                    <span id="toggle-all-text">Показать все</span>
-                </button>
+        <!-- Шаг 2: Коробки для выбора -->
+        <main class="w-full flex-1 flex flex-col items-center justify-center mb-6">
+            <div id="boxes-header" class="text-center mb-4 min-h-[24px]">
+                <p id="boxes-subtitle" class="text-sm text-amber-100/90 font-medium"></p>
             </div>
 
-            <!-- Всплывающая подсказка -->
-            <div id="toast" class="hidden text-center text-xs font-medium text-amber-100 bg-amber-500/15 border border-amber-300/25 rounded-xl py-2 px-3 transition-all"></div>
+            <div id="boxes-stage" class="gift-stage w-full flex flex-wrap justify-center gap-7 sm:gap-8 items-center py-2">
+                <!-- Подарочные 3D-коробки -->
+            </div>
+        </main>
+
+        <!-- Нижняя панель -->
+        <footer class="w-full max-w-md glass-card rounded-3xl p-3 flex flex-col gap-2">
+            <div class="grid grid-cols-2 gap-2.5">
+                <button id="btn-edit" class="flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 font-semibold text-xs sm:text-sm py-3 px-3 rounded-2xl transition active:scale-95">
+                    <span>✏️</span>
+                    <span>Участницы</span>
+                </button>
+                <button id="btn-reset" class="flex items-center justify-center gap-1.5 bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-stone-950 font-bold text-xs sm:text-sm py-3 px-3 rounded-2xl shadow-lg shadow-amber-500/20 transition active:scale-95">
+                    <span>🔄</span>
+                    <span>Начать заново</span>
+                </button>
+            </div>
         </footer>
     </div>
 
-    <!-- Модальное окно настроек участниц -->
-    <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
-        <div class="glass-panel rounded-3xl w-full max-w-sm p-6 border border-white/15">
+    <!-- Модальное окно раскрытого подарка (чтобы никто не подсмотрел) -->
+    <div id="reveal-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 bg-black/75 backdrop-blur-md">
+        <div class="reveal-card-anim glass-card rounded-[2rem] w-full max-w-sm p-7 text-center border-2 border-amber-300/40 relative overflow-hidden">
+            <div class="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-amber-400/20 blur-2xl"></div>
+            <div class="absolute -bottom-12 -left-12 w-32 h-32 rounded-full bg-emerald-400/20 blur-2xl"></div>
+
+            <div class="text-4xl mb-2">🎁</div>
+            <p class="text-xs uppercase tracking-[0.2em] text-amber-200/85 font-semibold">
+                <span id="reveal-giver"></span>, ты даришь подарок:
+            </p>
+            <div class="my-5 py-4 px-3 rounded-2xl bg-[#fffbeb] border-2 border-amber-400/80 shadow-inner">
+                <span id="reveal-target" class="font-serif-holiday italic font-bold text-4xl text-rose-800 block leading-tight"></span>
+            </div>
+            <p class="text-xs text-slate-300 mb-5">
+                Запомни имя (или сделай скриншот) и передай телефон следующей участнице!
+            </p>
+            <button id="btn-hide-next" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-bold text-sm shadow-lg active:scale-95 transition">
+                Скрыть и передать следующему
+            </button>
+        </div>
+    </div>
+
+    <!-- Модальное окно редактирования участниц -->
+    <div id="edit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 bg-black/75 backdrop-blur-md">
+        <div class="glass-card rounded-3xl w-full max-w-sm p-6">
             <div class="flex items-center justify-between mb-3">
                 <h2 class="text-xl font-bold text-amber-200">Участницы</h2>
-                <button id="btn-close-modal" class="w-8 h-8 rounded-full bg-white/10 text-slate-200 flex items-center justify-center text-lg leading-none">&times;</button>
+                <button id="btn-close-edit" class="w-8 h-8 rounded-full bg-white/10 text-slate-200 flex items-center justify-center text-lg leading-none">&times;</button>
             </div>
-            <p class="text-xs text-slate-300 mb-3 leading-relaxed">
-                Укажите имена (по одному в строке). Количество коробок и защита от выпадения себя обновятся автоматически.
+            <p class="text-xs text-slate-300 mb-3">
+                Введите имена (по одному на строке, минимум 2 участницы). После сохранения жеребьёвка обновится.
             </p>
-            <textarea id="names-input" rows="5" class="w-full rounded-2xl bg-slate-950/75 border border-white/15 p-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/70 mb-4" placeholder="Аиза&#10;Мереке&#10;Салтанат"></textarea>
+            <textarea id="names-input" rows="5" class="w-full rounded-2xl bg-black/40 border border-white/20 p-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 mb-4" placeholder="Аиза&#10;Мереке&#10;Салтанат"></textarea>
             <div class="grid grid-cols-2 gap-2.5">
-                <button id="btn-cancel-modal" class="glass-pill py-2.5 rounded-2xl text-sm font-medium text-slate-200">Отмена</button>
-                <button id="btn-save-modal" class="bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 py-2.5 rounded-2xl text-sm font-bold shadow-lg active:scale-95 transition">Сохранить</button>
+                <button id="btn-cancel-edit" class="py-2.5 rounded-2xl bg-white/10 text-slate-200 text-sm font-medium">Отмена</button>
+                <button id="btn-save-edit" class="py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-stone-950 text-sm font-bold shadow-lg active:scale-95 transition">Сохранить</button>
             </div>
         </div>
     </div>
 
     <script>
-        const STORAGE_KEY = 'secret_santa_ios_v1';
+        const STORAGE_KEY = 'secret_santa_xmas_v2';
 
         const BOX_THEMES = [
-            { id: 'theme-blue', title: 'Синяя коробка', isSilver: true },
-            { id: 'theme-purple', title: 'Фиолетовая коробка', isSilver: false },
-            { id: 'theme-terracotta', title: 'Оранжевая коробка', isSilver: false },
-            { id: 'theme-emerald', title: 'Изумрудная коробка', isSilver: false },
-            { id: 'theme-ruby', title: 'Рубиновая коробка', isSilver: false }
+            { id: 'theme-ruby', pattern: 'wrap-pattern-stripes', isSilver: false },
+            { id: 'theme-emerald', pattern: 'wrap-pattern-dots', isSilver: false },
+            { id: 'theme-sapphire', pattern: 'wrap-pattern-stripes', isSilver: true },
+            { id: 'theme-amber', pattern: 'wrap-pattern-dots', isSilver: false },
+            { id: 'theme-plum', pattern: 'wrap-pattern-stripes', isSilver: false }
         ];
 
-        // Состояние приложения
+        // Состояние игры
         let state = {
             participants: ['Аиза', 'Мереке', 'Салтанат'],
-            boxes: [],         // [{ name: '...', opened: false, openedBy: null }]
-            activePicker: null // null (вслепую) или имя выбранной участницы
+            assignments: {},      // { "Аиза": "Салтанат", ... } (валидный derangement)
+            completedGivers: [],  // Кто уже вытянул подарок
+            claimedTargets: [],   // Кого уже вытянули
+            activeChooser: null   // Кто выбирает прямо сейчас
         };
 
-        const boxesContainer = document.getElementById('boxes-container');
-        const selectorPills = document.getElementById('selector-pills');
-        const statusBadge = document.getElementById('status-badge');
-        const toggleAllText = document.getElementById('toggle-all-text');
-        const toastEl = document.getElementById('toast');
-        const settingsModal = document.getElementById('settings-modal');
+        const choosersList = document.getElementById('choosers-list');
+        const boxesStage = document.getElementById('boxes-stage');
+        const boxesSubtitle = document.getElementById('boxes-subtitle');
+        const progressText = document.getElementById('progress-text');
+        const chooserHint = document.getElementById('chooser-hint');
+        const revealModal = document.getElementById('reveal-modal');
+        const revealGiver = document.getElementById('reveal-giver');
+        const revealTarget = document.getElementById('reveal-target');
+        const editModal = document.getElementById('edit-modal');
         const namesInput = document.getElementById('names-input');
 
         // Перемешивание Фишера-Йейтса
@@ -402,12 +483,23 @@
             return copy;
         }
 
+        // Генерация строгого derangement (никто не дарит подарок сам себе)
+        function generateDerangement(names) {
+            const n = names.length;
+            if (n < 2) return {};
+            // Для 2 и более используем циклический сдвиг перемешанного массива — 100% гарантия без тупиков
+            const shuffled = shuffle(names);
+            const map = {};
+            for (let i = 0; i < n; i++) {
+                map[shuffled[i]] = shuffled[(i + 1) % n];
+            }
+            return map;
+        }
+
         function saveState() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (e) {
-                console.warn('localStorage недоступен', e);
-            }
+            } catch (e) {}
         }
 
         function loadState() {
@@ -415,23 +507,21 @@
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (!raw) return false;
                 const parsed = JSON.parse(raw);
-                if (Array.isArray(parsed.participants) && parsed.participants.length > 0 && Array.isArray(parsed.boxes)) {
+                if (Array.isArray(parsed.participants) && parsed.participants.length >= 2) {
                     state = parsed;
                     return true;
                 }
-            } catch (e) {
-                return false;
-            }
+            } catch (e) {}
             return false;
         }
 
-        function showToast(text) {
-            toastEl.textContent = text;
-            toastEl.classList.remove('hidden');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => {
-                toastEl.classList.add('hidden');
-            }, 3400);
+        function resetGame() {
+            state.assignments = generateDerangement(state.participants);
+            state.completedGivers = [];
+            state.claimedTargets = [];
+            state.activeChooser = null;
+            saveState();
+            renderAll();
         }
 
         function escapeHtml(str) {
@@ -440,266 +530,248 @@
             }[m]));
         }
 
-        // Новая жеребьёвка
-        function resetAndShuffle(withAnim = true) {
-            const shuffledNames = shuffle(state.participants);
-            state.boxes = shuffledNames.map(name => ({
-                name,
-                opened: false,
-                openedBy: null
-            }));
-            saveState();
+        // Отрисовка кнопок "Кто сейчас выбирает?"
+        function renderChoosers() {
+            choosersList.innerHTML = '';
+            const total = state.participants.length;
+            const doneCount = state.completedGivers.length;
 
-            if (withAnim) {
-                boxesContainer.classList.add('shuffling');
-                setTimeout(() => {
-                    boxesContainer.classList.remove('shuffling');
-                    renderAll();
-                }, 420);
-            } else {
-                renderAll();
-            }
-        }
+            progressText.textContent = doneCount === total
+                ? 'Жеребьёвка завершена!'
+                : `Готово: ${doneCount} из ${total}`;
 
-        // Отрисовка переключателя «Кто сейчас выбирает?»
-        function renderSelector() {
-            selectorPills.innerHTML = '';
+            chooserHint.textContent = doneCount === total
+                ? 'Все получили имена 🎉'
+                : state.activeChooser
+                    ? `Сейчас тянет: ${state.activeChooser}`
+                    : 'Нажми на своё имя';
 
-            // Кнопка «Вслепую»
-            const blindBtn = document.createElement('button');
-            blindBtn.className = `glass-pill text-xs sm:text-sm px-3.5 py-2 rounded-full ${state.activePicker === null ? 'active' : 'text-slate-200'}`;
-            blindBtn.textContent = 'Вслепую';
-            blindBtn.addEventListener('click', () => {
-                state.activePicker = null;
-                saveState();
-                renderSelector();
-            });
-            selectorPills.appendChild(blindBtn);
-
-            // Кнопки для каждой участницы
             state.participants.forEach(person => {
+                const isDone = state.completedGivers.includes(person);
+                const isActive = state.activeChooser === person;
+
                 const btn = document.createElement('button');
-                btn.className = `glass-pill text-xs sm:text-sm px-3.5 py-2 rounded-full ${state.activePicker === person ? 'active' : 'text-slate-200'}`;
-                btn.textContent = person;
-                btn.addEventListener('click', () => {
-                    state.activePicker = person;
-                    saveState();
-                    renderSelector();
-                    showToast(`Выбирает ${person}. Своё имя не выпадет!`);
-                });
-                selectorPills.appendChild(btn);
+                btn.className = `chooser-pill text-sm px-4 py-2 rounded-full flex items-center gap-1.5 ${
+                    isDone ? 'done cursor-default' : isActive ? 'active' : 'text-slate-100 hover:bg-white/10'
+                }`;
+                btn.innerHTML = isDone
+                    ? `<span>✓</span><span>${escapeHtml(person)}</span>`
+                    : `<span>${escapeHtml(person)}</span>`;
+
+                if (!isDone) {
+                    btn.addEventListener('click', () => {
+                        state.activeChooser = isActive ? null : person;
+                        saveState();
+                        renderAll();
+                    });
+                }
+                choosersList.appendChild(btn);
             });
         }
 
-        // Умная защита от выпадения самой себя при открытии коробки
-        function handleBoxOpen(index, cardEl) {
-            const box = state.boxes[index];
+        // Отрисовка новогодних коробок (динамически меньше, когда выбран человек!)
+        function renderBoxes() {
+            boxesStage.innerHTML = '';
+            const doneCount = state.completedGivers.length;
+            const total = state.participants.length;
 
-            // Повторное нажатие на открытую коробку — аккуратно закрывает её
-            if (box.opened) {
-                box.opened = false;
-                box.openedBy = null;
-                saveState();
-                renderAll();
+            // Все участники уже вытянули
+            if (doneCount >= total) {
+                boxesSubtitle.textContent = '';
+                boxesStage.innerHTML = `
+                    <div class="glass-card rounded-3xl p-7 text-center max-w-sm border border-amber-300/30">
+                        <div class="text-5xl mb-3">🎅🎄</div>
+                        <h3 class="text-xl font-bold text-amber-200 mb-2">Все подарки распределены!</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Никто не вытянул сам себя. Счастливого Нового года и приятных сюрпризов!
+                        </p>
+                    </div>
+                `;
                 return;
             }
 
-            // Если включён режим «Кто сейчас выбирает?» и внутри оказалось её же имя
-            if (state.activePicker && box.name === state.activePicker) {
-                const closedOthers = state.boxes
-                    .map((b, i) => ({ b, i }))
-                    .filter(item => !item.b.opened && item.i !== index && item.b.name !== state.activePicker);
+            // Никто ещё не выбран
+            if (!state.activeChooser) {
+                const leftCount = total - doneCount;
+                boxesSubtitle.textContent = `Сначала нажми своё имя сверху. Свободных коробок: ${leftCount}`;
 
-                if (closedOthers.length > 0) {
-                    // Тихо меняем имя местами с другой закрытой коробкой
-                    const swapWith = closedOthers[Math.floor(Math.random() * closedOthers.length)];
-                    const temp = state.boxes[index].name;
-                    state.boxes[index].name = state.boxes[swapWith.i].name;
-                    state.boxes[swapWith.i].name = temp;
-                } else {
-                    // Если осталась последняя коробка и в ней только её имя
-                    showToast(`Упс! Осталось только имя «${state.activePicker}». Нажмите «Перемешать заново»!`);
-                    return;
+                // Показываем закрытые коробки как тизер (без раскрытия, пока не выберут имя)
+                for (let i = 0; i < leftCount; i++) {
+                    const boxEl = createGiftBoxElement(i, true);
+                    boxEl.addEventListener('click', () => {
+                        // Мягко подсказываем выбрать имя сверху
+                        boxesSubtitle.innerHTML = `<span class="text-amber-300 font-bold">↑ Сначала выбери, кто сейчас тянет!</span>`;
+                    });
+                    boxesStage.appendChild(boxEl);
                 }
+                return;
             }
 
-            state.boxes[index].opened = true;
-            state.boxes[index].openedBy = state.activePicker;
-            saveState();
-            renderAll();
+            // Когда выбрана конкретная участница:
+            // Показываем ТОЛЬКО свободные цели КРОМЕ её собственного имени!
+            const availableTargets = state.participants.filter(
+                name => name !== state.activeChooser && !state.claimedTargets.includes(name)
+            );
 
-            // Запускаем конфетти прямо из центра коробки
-            const rect = cardEl.getBoundingClientRect();
-            launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 55);
-        }
+            // Текст-подсказка о точном количестве коробок
+            const countWord = availableTargets.length === 1
+                ? 'коробка'
+                : availableTargets.length < 5 ? 'коробки' : 'коробок';
+            boxesSubtitle.innerHTML = `<span class="text-amber-200 font-semibold">${escapeHtml(state.activeChooser)}</span>, выбери любую из <span class="text-white font-bold">${availableTargets.length} ${countWord}</span>:`;
 
-        // Отрисовка 3D-коробок
-        function renderBoxes() {
-            boxesContainer.innerHTML = '';
+            // Визуально перемешиваем порядок коробок
+            const visualBoxes = shuffle(availableTargets);
 
-            // Адаптация сетки под количество участниц
-            if (state.boxes.length === 1) {
-                boxesContainer.className = 'gift-stage w-full max-w-xs grid grid-cols-1 gap-7 justify-items-center items-center mb-8';
-            } else if (state.boxes.length === 2) {
-                boxesContainer.className = 'gift-stage w-full max-w-xl grid grid-cols-1 sm:grid-cols-2 gap-7 justify-items-center items-center mb-8';
-            } else {
-                boxesContainer.className = 'gift-stage w-full max-w-3xl grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-6 justify-items-center items-center mb-8';
-            }
+            visualBoxes.forEach((visualTarget, idx) => {
+                const boxEl = createGiftBoxElement(idx, false);
+                boxEl.addEventListener('click', () => {
+                    // Защита от повторного клика
+                    if (boxEl.classList.contains('opening')) return;
+                    boxEl.classList.add('opening');
 
-            state.boxes.forEach((box, idx) => {
-                const theme = BOX_THEMES[idx % BOX_THEMES.length];
-                const isSilver = theme.isSilver;
-                const bowGradId = `bowGrad-${idx}`;
+                    // Гарантированный победитель по предварительному валидному derangement,
+                    // чтобы никто никогда не остался в тупике на последнем шаге
+                    const assignedTarget = state.assignments[state.activeChooser];
 
-                const card = document.createElement('div');
-                card.className = `gift-box-card ${theme.id} ${box.opened ? 'opened' : ''} w-full max-w-[235px] pt-9`;
-                card.setAttribute('role', 'button');
-                card.setAttribute('aria-label', theme.title);
+                    const rect = boxEl.getBoundingClientRect();
+                    launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 70);
 
-                card.innerHTML = `
-                    <!-- Внутреннее свечение при открытии -->
-                    <div class="gift-glow absolute inset-x-4 top-8 h-20 rounded-full bg-amber-300/35 blur-2xl pointer-events-none"></div>
+                    setTimeout(() => {
+                        revealGiver.textContent = state.activeChooser;
+                        revealTarget.textContent = assignedTarget;
+                        revealModal.classList.remove('hidden');
 
-                    <!-- Крышка с объёмным бантом -->
-                    <div class="gift-lid relative z-20 flex flex-col items-center">
-                        <svg class="w-28 h-14 -mb-3.5 drop-shadow-[0_6px_12px_rgba(0,0,0,0.4)]" viewBox="0 0 120 60">
-                            <defs>
-                                <linearGradient id="${bowGradId}" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    ${isSilver
-                                        ? `<stop offset="0%" stop-color="#f8fafc"/><stop offset="45%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b"/>`
-                                        : `<stop offset="0%" stop-color="#fef9c3"/><stop offset="45%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#b45309"/>`
-                                    }
-                                </linearGradient>
-                            </defs>
-                            <path d="M60 40 C 38 4, 4 6, 14 36 C 22 52, 48 46, 60 40 Z" fill="url(#${bowGradId})" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
-                            <path d="M60 40 C 82 4, 116 6, 106 36 C 98 52, 72 46, 60 40 Z" fill="url(#${bowGradId})" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
-                            <circle cx="60" cy="39" r="9.5" fill="url(#${bowGradId})" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
-                        </svg>
-                        <div class="box-lid w-full h-11 rounded-2xl relative overflow-hidden flex items-center justify-center shadow-xl">
-                            <div class="ribbon absolute inset-y-0 w-7 shadow-inner"></div>
-                            <div class="absolute top-1.5 inset-x-3 h-[2px] rounded-full bg-white/30"></div>
-                        </div>
-                    </div>
-
-                    <!-- Основной корпус 3D-коробки -->
-                    <div class="box-body relative z-10 w-[92%] mx-auto h-40 -mt-1 rounded-b-[24px] flex items-center justify-center p-3.5 overflow-hidden">
-                        <div class="ribbon absolute inset-y-0 w-7 shadow-md"></div>
-
-                        <!-- Деликатные блики и звёздочки -->
-                        <span class="absolute top-3 left-3.5 text-white/25 text-xs">✦</span>
-                        <span class="absolute bottom-3 right-3.5 text-white/25 text-xs">✦</span>
-                        <span class="absolute top-4 right-4 text-white/20 text-sm">❄</span>
-
-                        <!-- Центральная карточка -->
-                        <div class="reveal-plate relative z-20 w-full rounded-2xl bg-slate-950/35 border border-white/25 py-4 px-3 flex flex-col items-center justify-center text-center min-h-[86px]">
-                            ${box.opened
-                                ? `<span class="text-[10px] uppercase tracking-[0.18em] text-slate-500 font-semibold mb-1">
-                                     ${box.openedBy ? `Для ${escapeHtml(box.openedBy)}:` : 'Внутри имя:'}
-                                   </span>
-                                   <span class="revealed-name animate-pop font-serif-accent italic font-bold text-3xl leading-none">
-                                     ${escapeHtml(box.name)}
-                                   </span>`
-                                : `<span class="text-white/90 text-2xl font-extrabold leading-none mb-1">?</span>
-                                   <span class="text-[11px] font-medium text-white/80 tracking-wide">Нажми, чтобы открыть</span>`
-                            }
-                        </div>
-                    </div>
-                `;
-
-                card.addEventListener('click', () => handleBoxOpen(idx, card));
-                boxesContainer.appendChild(card);
+                        // Отмечаем ход выполненным
+                        if (!state.completedGivers.includes(state.activeChooser)) {
+                            state.completedGivers.push(state.activeChooser);
+                        }
+                        if (!state.claimedTargets.includes(assignedTarget)) {
+                            state.claimedTargets.push(assignedTarget);
+                        }
+                        saveState();
+                    }, 480);
+                });
+                boxesStage.appendChild(boxEl);
             });
         }
 
-        function updateStatus() {
-            const openedCount = state.boxes.filter(b => b.opened).length;
-            const total = state.boxes.length;
-            statusBadge.textContent = openedCount === 0
-                ? `Закрыто коробок: ${total}`
-                : openedCount === total
-                    ? 'Все коробки открыты!'
-                    : `Открыто ${openedCount} из ${total}`;
+        // Создание красивой новогодней 3D-коробки
+        function createGiftBoxElement(index, isLocked) {
+            const theme = BOX_THEMES[index % BOX_THEMES.length];
+            const bowGradId = `bowGrad-${index}-${Math.floor(Math.random() * 1000)}`;
 
-            const allOpened = total > 0 && openedCount === total;
-            toggleAllText.textContent = allOpened ? 'Скрыть все' : 'Показать все';
+            const card = document.createElement('div');
+            card.className = `gift-box-card ${theme.id} ${isLocked ? 'opacity-70 scale-95' : ''} w-[142px] sm:w-[168px] pt-8 select-none`;
+            card.setAttribute('role', 'button');
+
+            card.innerHTML = `
+                <!-- Пышный праздничный бант и крышка -->
+                <div class="gift-lid relative z-20 flex flex-col items-center">
+                    <svg class="w-24 h-12 -mb-3 drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)]" viewBox="0 0 120 60">
+                        <defs>
+                            <linearGradient id="${bowGradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                                ${theme.isSilver
+                                    ? `<stop offset="0%" stop-color="#f8fafc"/><stop offset="45%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b"/>`
+                                    : `<stop offset="0%" stop-color="#fef9c3"/><stop offset="45%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#b45309"/>`
+                                }
+                            </linearGradient>
+                        </defs>
+                        <!-- Ленты хвостики -->
+                        <path d="M55 38 L 32 56 L 44 56 L 58 42 Z" fill="url(#${bowGradId})" opacity="0.9"/>
+                        <path d="M65 38 L 88 56 L 76 56 L 62 42 Z" fill="url(#${bowGradId})" opacity="0.9"/>
+                        <!-- Петли банта -->
+                        <path d="M60 38 C 36 2, 2 6, 14 35 C 22 50, 48 44, 60 38 Z" fill="url(#${bowGradId})" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+                        <path d="M60 38 C 84 2, 118 6, 106 35 C 98 50, 72 44, 60 38 Z" fill="url(#${bowGradId})" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+                        <!-- Узел -->
+                        <circle cx="60" cy="37" r="9.5" fill="url(#${bowGradId})" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/>
+                    </svg>
+                    <div class="box-lid w-full h-9 rounded-xl relative overflow-hidden flex items-center justify-center shadow-lg">
+                        <div class="ribbon absolute inset-y-0 w-6 shadow-inner"></div>
+                        <div class="absolute top-1 inset-x-2 h-[2px] rounded-full bg-white/30"></div>
+                    </div>
+                </div>
+
+                <!-- Корпус коробки с обёрточной бумагой -->
+                <div class="box-body ${theme.pattern} relative z-10 w-[92%] mx-auto h-32 sm:h-36 -mt-1 rounded-b-2xl flex items-center justify-center overflow-hidden">
+                    <div class="ribbon absolute inset-y-0 w-6 shadow-md"></div>
+                    <div class="ribbon absolute inset-x-0 h-5 shadow-sm"></div>
+
+                    <!-- Декор: снежинки -->
+                    <span class="absolute top-2.5 left-2.5 text-white/30 text-xs">❄</span>
+                    <span class="absolute bottom-2.5 right-2.5 text-white/30 text-xs">❄</span>
+
+                    <!-- Подарочная бирка по центру -->
+                    <div class="relative z-20 bg-[#fffbeb] border-2 border-amber-300 rounded-xl px-3.5 py-2 shadow-lg flex flex-col items-center">
+                        <span class="text-xl sm:text-2xl font-extrabold text-rose-800 leading-none">?</span>
+                        <span class="text-[9px] font-bold uppercase tracking-wider text-amber-800 mt-0.5">
+                            ${isLocked ? 'Закрыто' : 'Открыть'}
+                        </span>
+                    </div>
+                </div>
+            `;
+            return card;
         }
 
         function renderAll() {
-            renderSelector();
+            renderChoosers();
             renderBoxes();
-            updateStatus();
         }
 
-        // Кнопки управления
-        document.getElementById('btn-shuffle').addEventListener('click', () => {
-            resetAndShuffle(true);
-            showToast('Коробочки заново перемешаны!');
-        });
-
-        document.getElementById('btn-toggle-all').addEventListener('click', () => {
-            const allOpened = state.boxes.every(b => b.opened);
-            state.boxes.forEach(b => {
-                b.opened = !allOpened;
-                if (!b.opened) b.openedBy = null;
-            });
+        // Кнопка "Скрыть и передать следующему"
+        document.getElementById('btn-hide-next').addEventListener('click', () => {
+            revealModal.classList.add('hidden');
+            state.activeChooser = null;
             saveState();
             renderAll();
-            if (!allOpened) {
-                launchConfetti(window.innerWidth / 2, window.innerHeight * 0.35, 85);
-            }
         });
 
-        // Модальное окно настроек
-        document.getElementById('btn-settings').addEventListener('click', () => {
+        // Сброс
+        document.getElementById('btn-reset').addEventListener('click', () => {
+            resetGame();
+        });
+
+        // Редактирование участниц
+        document.getElementById('btn-edit').addEventListener('click', () => {
             namesInput.value = state.participants.join('\n');
-            settingsModal.classList.remove('hidden');
+            editModal.classList.remove('hidden');
+        });
+        const closeEdit = () => editModal.classList.add('hidden');
+        document.getElementById('btn-close-edit').addEventListener('click', closeEdit);
+        document.getElementById('btn-cancel-edit').addEventListener('click', closeEdit);
+
+        document.getElementById('btn-save-edit').addEventListener('click', () => {
+            const cleaned = [...new Set(namesInput.value.split('\n').map(s => s.trim()).filter(Boolean))];
+            if (cleaned.length < 2) return;
+            state.participants = cleaned;
+            closeEdit();
+            resetGame();
         });
 
-        function closeModal() {
-            settingsModal.classList.add('hidden');
-        }
-
-        document.getElementById('btn-close-modal').addEventListener('click', closeModal);
-        document.getElementById('btn-cancel-modal').addEventListener('click', closeModal);
-
-        document.getElementById('btn-save-modal').addEventListener('click', () => {
-            const list = namesInput.value.split('\n').map(s => s.trim()).filter(Boolean);
-            if (list.length === 0) {
-                showToast('Добавьте хотя бы одно имя!');
-                return;
-            }
-            state.participants = [...new Set(list)]; // Убираем полные дубликаты
-            if (!state.participants.includes(state.activePicker)) {
-                state.activePicker = null;
-            }
-            closeModal();
-            resetAndShuffle(true);
-            showToast(`Сохранено участниц: ${state.participants.length}`);
-        });
-
-        // Мягкий снег на Canvas
+        // Снег на Canvas
         const snowCanvas = document.getElementById('snow-canvas');
         const snowCtx = snowCanvas.getContext('2d');
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const cCtx = confettiCanvas.getContext('2d');
         let snowflakes = [];
+        let confetti = [];
 
         function resizeCanvases() {
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
             [snowCanvas, confettiCanvas].forEach(c => {
                 c.width = window.innerWidth * dpr;
                 c.height = window.innerHeight * dpr;
-                const context = c.getContext('2d');
-                context.setTransform(dpr, 0, 0, dpr, 0, 0);
+                c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
             });
         }
 
         function initSnow() {
-            snowflakes = Array.from({ length: 55 }, () => ({
+            snowflakes = Array.from({ length: 60 }, () => ({
                 x: Math.random() * window.innerWidth,
                 y: Math.random() * window.innerHeight,
-                r: Math.random() * 2.2 + 0.6,
-                speed: Math.random() * 0.7 + 0.25,
-                drift: (Math.random() - 0.5) * 0.4,
-                opacity: Math.random() * 0.55 + 0.2
+                r: Math.random() * 2.4 + 0.7,
+                speed: Math.random() * 0.65 + 0.25,
+                drift: (Math.random() - 0.5) * 0.35,
+                opacity: Math.random() * 0.6 + 0.2
             }));
         }
 
@@ -707,14 +779,10 @@
             snowCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
             snowflakes.forEach(f => {
                 f.y += f.speed;
-                f.x += f.drift + Math.sin(f.y * 0.01) * 0.2;
-                if (f.y > window.innerHeight + 6) {
-                    f.y = -6;
-                    f.x = Math.random() * window.innerWidth;
-                }
+                f.x += f.drift + Math.sin(f.y * 0.012) * 0.25;
+                if (f.y > window.innerHeight + 6) { f.y = -6; f.x = Math.random() * window.innerWidth; }
                 if (f.x > window.innerWidth + 6) f.x = -6;
                 if (f.x < -6) f.x = window.innerWidth + 6;
-
                 snowCtx.beginPath();
                 snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
                 snowCtx.fillStyle = `rgba(255, 250, 240, ${f.opacity})`;
@@ -723,21 +791,16 @@
             requestAnimationFrame(animateSnow);
         }
 
-        // Праздничное конфетти на Canvas
-        const confettiCanvas = document.getElementById('confetti-canvas');
-        const cCtx = confettiCanvas.getContext('2d');
-        let confetti = [];
-
-        function launchConfetti(x, y, count = 48) {
-            const colors = ['#fde68a', '#f59e0b', '#fb7185', '#a78bfa', '#38bdf8', '#34d399', '#ffffff'];
+        function launchConfetti(x, y, count = 60) {
+            const colors = ['#fde047', '#f59e0b', '#fb7185', '#34d399', '#60a5fa', '#ffffff'];
             for (let i = 0; i < count; i++) {
                 const angle = Math.random() * Math.PI * 2;
-                const velocity = Math.random() * 7 + 2.5;
+                const velocity = Math.random() * 8 + 2.5;
                 confetti.push({
                     x, y,
                     vx: Math.cos(angle) * velocity,
-                    vy: Math.sin(angle) * velocity - 4.5,
-                    size: Math.random() * 6 + 4,
+                    vy: Math.sin(angle) * velocity - 5,
+                    size: Math.random() * 7 + 4,
                     color: colors[Math.floor(Math.random() * colors.length)],
                     rot: Math.random() * 360,
                     rotSpeed: (Math.random() - 0.5) * 14,
@@ -752,40 +815,30 @@
                 const p = confetti[i];
                 p.x += p.vx;
                 p.y += p.vy;
-                p.vy += 0.19;
+                p.vy += 0.2;
                 p.vx *= 0.99;
                 p.rot += p.rotSpeed;
-                p.life -= 0.014;
-
-                if (p.life <= 0) {
-                    confetti.splice(i, 1);
-                    continue;
-                }
-
+                p.life -= 0.015;
+                if (p.life <= 0) { confetti.splice(i, 1); continue; }
                 cCtx.save();
                 cCtx.translate(p.x, p.y);
                 cCtx.rotate((p.rot * Math.PI) / 180);
                 cCtx.globalAlpha = p.life;
                 cCtx.fillStyle = p.color;
-                cCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+                cCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
                 cCtx.restore();
             }
             requestAnimationFrame(animateConfetti);
         }
 
-        // Инициализация
         window.addEventListener('resize', resizeCanvases);
         window.addEventListener('DOMContentLoaded', () => {
             resizeCanvases();
             initSnow();
             animateSnow();
             animateConfetti();
-
-            if (!loadState()) {
-                resetAndShuffle(false);
-            } else {
-                renderAll();
-            }
+            if (!loadState()) resetGame();
+            else renderAll();
         });
     </script>
 </body>
