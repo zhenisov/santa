@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тайный Санта — Жеребьёвка</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Marck+Script&display=swap" rel="stylesheet">
+    <style>
+        /* Базовые стили и зимняя палитра */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #172b46 0%, #0b1626 60%, #060c17 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #f8fafc;
+        }
+
+        .font-festive {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-script {
+            font-family: 'Marck Script', cursive;
+        }
+
+        /* Заголовок с эффектом золота и снега */
+        .santa-title {
+            background: linear-gradient(180deg, #ffdf8c 0%, #f59e0b 45%, #dc2626 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 12px rgba(220, 38, 38, 0.35));
+        }
+
+        /* Слой со снежинками */
+        #snow-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: rgba(255, 255, 255, 0.8);
+            user-select: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.9; }
+            90% { opacity: 0.7; }
+            100% {
+                transform: translateY(110vh) translateX(25px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Мерцающие звёздочки */
+        .twinkle-star {
+            position: absolute;
+            color: #fde68a;
+            animation: twinkle ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Контейнер подарочной коробки */
+        .gift-card {
+            perspective: 1000px;
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .gift-card:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+
+        .gift-card:active {
+            transform: scale(0.97);
+        }
+
+        /* Анимация крышки при открытии */
+        .gift-lid {
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+            transform-origin: center bottom;
+        }
+
+        .gift-card.opened .gift-lid {
+            transform: translateY(-28px) rotate(-8deg) scale(0.95);
+        }
+
+        /* Анимация таблички с именем */
+        .name-badge {
+            transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .gift-card.opened .name-badge {
+            transform: scale(1.06);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 20px rgba(253, 224, 71, 0.35);
+        }
+
+        .name-reveal-text {
+            animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.6) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Цветовые темы коробок */
+        .theme-blue .box-body {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 50%, #172554 100%);
+            border: 2px solid #60a5fa;
+        }
+        .theme-blue .box-lid {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            border: 2px solid #93c5fd;
+        }
+        .theme-blue .box-ribbon {
+            background: linear-gradient(90deg, #cbd5e1 0%, #f8fafc 50%, #94a3b8 100%);
+        }
+        .theme-blue .name-text { color: #1e3a8a; }
+
+        .theme-purple .box-body {
+            background: linear-gradient(135deg, #9333ea 0%, #6b21a8 50%, #3b0764 100%);
+            border: 2px solid #c084fc;
+        }
+        .theme-purple .box-lid {
+            background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
+            border: 2px solid #d8b4fe;
+        }
+        .theme-purple .box-ribbon {
+            background: linear-gradient(90deg, #d97706 0%, #fef08a 50%, #b45309 100%);
+        }
+        .theme-purple .name-text { color: #581c87; }
+
+        .theme-orange .box-body {
+            background: linear-gradient(135deg, #f97316 0%, #c2410c 50%, #7c2d12 100%);
+            border: 2px solid #fdba74;
+        }
+        .theme-orange .box-lid {
+            background: linear-gradient(135deg, #fb923c 0%, #ea580c 100%);
+            border: 2px solid #fed7aa;
+        }
+        .theme-orange .box-ribbon {
+            background: linear-gradient(90deg, #dc2626 0%, #fde047 50%, #b91c1c 100%);
+        }
+        .theme-orange .name-text { color: #9a3412; }
+
+        .theme-emerald .box-body {
+            background: linear-gradient(135deg, #10b981 0%, #047857 50%, #064e3b 100%);
+            border: 2px solid #6ee7b7;
+        }
+        .theme-emerald .box-lid {
+            background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+            border: 2px solid #a7f3d0;
+        }
+        .theme-emerald .box-ribbon {
+            background: linear-gradient(90deg, #d97706 0%, #fef08a 50%, #b45309 100%);
+        }
+        .theme-emerald .name-text { color: #065f46; }
+
+        .theme-crimson .box-body {
+            background: linear-gradient(135deg, #e11d48 0%, #be123c 50%, #881337 100%);
+            border: 2px solid #fda4af;
+        }
+        .theme-crimson .box-lid {
+            background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+            border: 2px solid #fecdd3;
+        }
+        .theme-crimson .box-ribbon {
+            background: linear-gradient(90deg, #eab308 0%, #fef9c3 50%, #ca8a04 100%);
+        }
+        .theme-crimson .name-text { color: #881337; }
+
+        .theme-gold .box-body {
+            background: linear-gradient(135deg, #eab308 0%, #a16207 50%, #713f12 100%);
+            border: 2px solid #fde047;
+        }
+        .theme-gold .box-lid {
+            background: linear-gradient(135deg, #facc15 0%, #ca8a04 100%);
+            border: 2px solid #fef08a;
+        }
+        .theme-gold .box-ribbon {
+            background: linear-gradient(90deg, #991b1b 0%, #ef4444 50%, #7f1d1d 100%);
+        }
+        .theme-gold .name-text { color: #713f12; }
+
+        /* Холст для конфетти */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Декоративные еловые ветки по углам */
+        .corner-branch {
+            position: fixed;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.75;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-between px-4 py-6 sm:py-10">
+
+    <!-- Снег и звёзды -->
+    <div id="snow-container"></div>
+
+    <!-- Канвас для конфетти -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Еловые ветки в углах (SVG) -->
+    <svg class="corner-branch top-0 left-0 w-28 h-28 sm:w-44 sm:h-44" viewBox="0 0 150 150" fill="none">
+        <path d="M-10 0 Q 40 15 110 5" stroke="#14532d" stroke-width="5" stroke-linecap="round"/>
+        <path d="M10 10 L 35 28 M25 12 L 52 25 M42 10 L 68 22 M60 8 L 85 18 M15 2 L 22 -10 M35 4 L 48 -8 M55 3 L 70 -6" stroke="#166534" stroke-width="3" stroke-linecap="round"/>
+        <path d="M0 -10 Q 20 45 10 105" stroke="#14532d" stroke-width="5" stroke-linecap="round"/>
+        <path d="M10 20 L 28 40 M12 38 L 28 58 M12 58 L 24 78" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="38" cy="28" r="5" fill="#dc2626"/>
+        <circle cx="28" cy="40" r="4" fill="#fbbf24"/>
+        <circle cx="52" cy="24" r="4" fill="#fbbf24"/>
+    </svg>
+
+    <svg class="corner-branch top-0 right-0 w-28 h-28 sm:w-44 sm:h-44 -scale-x-100" viewBox="0 0 150 150" fill="none">
+        <path d="M-10 0 Q 40 15 110 5" stroke="#14532d" stroke-width="5" stroke-linecap="round"/>
+        <path d="M10 10 L 35 28 M25 12 L 52 25 M42 10 L 68 22 M60 8 L 85 18" stroke="#166534" stroke-width="3" stroke-linecap="round"/>
+        <path d="M0 -10 Q 20 45 10 105" stroke="#14532d" stroke-width="5" stroke-linecap="round"/>
+        <path d="M10 20 L 28 40 M12 38 L 28 58 M12 58 L 24 78" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="38" cy="28" r="5" fill="#dc2626"/>
+        <circle cx="28" cy="40" r="4" fill="#fbbf24"/>
+    </svg>
+
+    <!-- Основной контент -->
+    <main class="relative z-10 w-full max-w-4xl flex flex-col items-center">
+        <!-- Заголовок -->
+        <header class="text-center mb-8 sm:mb-10">
+            <h1 class="font-festive font-black text-4xl sm:text-6xl tracking-wide santa-title leading-tight">
+                Тайный Санта
+            </h1>
+            <div class="flex items-center justify-center gap-3 mt-2">
+                <span class="h-[1px] w-8 sm:w-12 bg-amber-300/50"></span>
+                <p class="text-amber-100/90 text-base sm:text-xl font-medium tracking-widest uppercase">
+                    Жеребьёвка
+                </p>
+                <span class="h-[1px] w-8 sm:w-12 bg-amber-300/50"></span>
+            </div>
+            <p class="text-slate-300 text-sm sm:text-base mt-3 max-w-md mx-auto">
+                Выбери коробочку наугад и нажми на неё, чтобы узнать, чьё имя скрыто внутри!
+            </p>
+        </header>
+
+        <!-- Сетка с подарочными коробками -->
+        <section id="boxes-grid" class="w-full grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6 items-center justify-items-center mb-10">
+            <!-- Коробки генерируются через JS -->
+        </section>
+
+        <!-- Панель управления -->
+        <section class="w-full max-w-xl bg-slate-900/75 backdrop-blur-md border border-slate-700/70 rounded-2xl p-4 sm:p-5 shadow-2xl">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <button id="btn-shuffle" class="flex items-center justify-center gap-1.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-semibold py-2.5 px-3 rounded-xl text-sm transition shadow-lg active:scale-95">
+                    <span>🔄</span>
+                    <span>Перемешать</span>
+                </button>
+                <button id="btn-toggle-all" class="flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-medium py-2.5 px-3 rounded-xl text-sm transition active:scale-95">
+                    <span id="toggle-icon">👁️</span>
+                    <span id="toggle-text">Показать все</span>
+                </button>
+                <button id="btn-edit" class="flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-medium py-2.5 px-3 rounded-xl text-sm transition active:scale-95">
+                    <span>✏️</span>
+                    <span>Участники</span>
+                </button>
+                <button id="btn-share" class="flex items-center justify-center gap-1.5 bg-emerald-600/90 hover:bg-emerald-500 text-white font-medium py-2.5 px-3 rounded-xl text-sm transition active:scale-95">
+                    <span>🔗</span>
+                    <span>Поделиться</span>
+                </button>
+            </div>
+
+            <!-- Подсказка при копировании ссылки -->
+            <div id="toast-msg" class="hidden mt-3 text-center text-xs sm:text-sm text-amber-200 bg-amber-950/60 border border-amber-500/30 rounded-xl py-2 px-3"></div>
+        </section>
+    </main>
+
+    <!-- Модальное окно редактирования участников -->
+    <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-md p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="font-festive text-2xl font-bold text-amber-200">Участники жеребьёвки</h2>
+                <button id="btn-close-modal" class="text-slate-400 hover:text-white text-2xl leading-none px-2">&times;</button>
+            </div>
+            <p class="text-slate-300 text-xs sm:text-sm mb-3">
+                Введите имена (каждое с новой строки). Количество коробочек подстроится автоматически!
+            </p>
+            <textarea id="names-textarea" rows="5" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400/70 mb-4" placeholder="Аиза&#10;Мереке&#10;Салтанат"></textarea>
+            <div class="flex gap-2.5 justify-end">
+                <button id="btn-cancel-edit" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition">Отмена</button>
+                <button id="btn-save-edit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-sm font-bold transition shadow-lg">Сохранить и перемешать</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подвал -->
+    <footer class="relative z-10 mt-8 text-center text-xs text-slate-400/80">
+        С Новым годом! Пусть подарки принесут радость ✨
+    </footer>
+
+    <script>
+        // Темы для коробочек
+        const BOX_THEMES = [
+            { id: 'theme-blue', label: 'Синяя коробочка', ribbonColor: 'сребристой' },
+            { id: 'theme-purple', label: 'Фиолетовая коробочка', ribbonColor: 'золотой' },
+            { id: 'theme-orange', label: 'Оранжевая коробочка', ribbonColor: 'красной' },
+            { id: 'theme-emerald', label: 'Изумрудная коробочка', ribbonColor: 'золотой' },
+            { id: 'theme-crimson', label: 'Красная коробочка', ribbonColor: 'золотой' },
+            { id: 'theme-gold', label: 'Золотая коробочка', ribbonColor: 'красной' }
+        ];
+
+        // Начальный список участников
+        let participants = ['Аиза', 'Мереке', 'Салтанат'];
+        let currentAssignment = [];
+        let openedState = [];
+
+        const boxesGrid = document.getElementById('boxes-grid');
+        const toggleText = document.getElementById('toggle-text');
+        const toggleIcon = document.getElementById('toggle-icon');
+        const toastMsg = document.getElementById('toast-msg');
+        const editModal = document.getElementById('edit-modal');
+        const namesTextarea = document.getElementById('names-textarea');
+
+        // Перемешивание Фишера-Йейтса
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Инициализация/перемешивание раунда
+        function initDraw() {
+            currentAssignment = shuffleArray(participants);
+            openedState = new Array(participants.length).fill(false);
+            updateToggleButton();
+            renderBoxes();
+        }
+
+        // Обновление кнопки "Показать все / Скрыть все"
+        function updateToggleButton() {
+            const allOpened = openedState.length > 0 && openedState.every(Boolean);
+            toggleText.textContent = allOpened ? 'Скрыть все' : 'Показать все';
+            toggleIcon.textContent = allOpened ? '🙈' : '👁️';
+        }
+
+        // Отрисовка подарочных коробочек
+        function renderBoxes() {
+            boxesGrid.innerHTML = '';
+
+            // Адаптивная сетка в зависимости от количества участников
+            if (participants.length === 1) {
+                boxesGrid.className = 'w-full grid grid-cols-1 gap-8 items-center justify-items-center mb-10';
+            } else if (participants.length === 2) {
+                boxesGrid.className = 'w-full grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-6 items-center justify-items-center mb-10 max-w-xl';
+            } else {
+                boxesGrid.className = 'w-full grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6 items-center justify-items-center mb-10';
+            }
+
+            currentAssignment.forEach((name, idx) => {
+                const theme = BOX_THEMES[idx % BOX_THEMES.length];
+                const isOpened = openedState[idx];
+
+                const card = document.createElement('div');
+                card.className = `gift-card ${theme.id} ${isOpened ? 'opened' : ''} relative w-full max-w-[230px] pt-10 select-none`;
+                card.setAttribute('role', 'button');
+                card.setAttribute('aria-label', `${theme.label}`);
+
+                card.innerHTML = `
+                    <!-- Бант и крышка -->
+                    <div class="gift-lid relative z-20 flex flex-col items-center">
+                        <!-- Бант -->
+                        <svg class="w-24 h-12 -mb-3 drop-shadow-md" viewBox="0 0 100 50">
+                            <path d="M50 35 C 35 5, 5 5, 12 30 C 18 45, 42 40, 50 35 Z" fill="url(#ribGrad-${idx})" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+                            <path d="M50 35 C 65 5, 95 5, 88 30 C 82 45, 58 40, 50 35 Z" fill="url(#ribGrad-${idx})" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+                            <circle cx="50" cy="34" r="8" fill="url(#ribGrad-${idx})" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+                            <defs>
+                                <linearGradient id="ribGrad-${idx}" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#fffbeb;stop-opacity:0.95" />
+                                    <stop offset="50%" style="stop-color:#fde047;stop-opacity:0.9" />
+                                    <stop offset="100%" style="stop-color:#d97706;stop-opacity:0.95" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <!-- Крышка -->
+                        <div class="box-lid w-full h-10 rounded-xl shadow-lg relative overflow-hidden flex items-center justify-center">
+                            <div class="box-ribbon absolute inset-y-0 w-7 shadow-inner"></div>
+                            <div class="w-full h-1 bg-white/25 absolute top-1"></div>
+                        </div>
+                    </div>
+
+                    <!-- Основной корпус коробки -->
+                    <div class="box-body relative z-10 w-[94%] mx-auto h-40 -mt-1 rounded-b-2xl shadow-2xl flex items-center justify-center overflow-hidden p-3">
+                        <!-- Вертикальная лента -->
+                        <div class="box-ribbon absolute inset-y-0 w-7 shadow-md"></div>
+                        <!-- Декоративный узор снежинок -->
+                        <span class="absolute top-2 left-3 text-white/20 text-sm">❄</span>
+                        <span class="absolute bottom-3 right-3 text-white/20 text-sm">❄</span>
+                        <span class="absolute bottom-4 left-4 text-white/15 text-xs">✦</span>
+                        <span class="absolute top-3 right-4 text-white/15 text-xs">✦</span>
+
+                        <!-- Табличка / Бирка -->
+                        <div class="name-badge relative z-20 w-full bg-[#fdf8ee] border-2 border-amber-300/90 rounded-2xl py-4 px-3 shadow-xl flex flex-col items-center justify-center min-h-[82px]">
+                            ${isOpened
+                                ? `<span class="name-text name-reveal-text font-script text-3xl sm:text-4xl font-bold leading-none text-center">${escapeHtml(name)}</span>`
+                                : `<span class="text-slate-500/80 font-festive text-3xl font-bold leading-none">?</span>
+                                   <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold mt-1">Нажми, чтобы открыть</span>`
+                            }
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('click', (e) => {
+                    const wasOpened = openedState[idx];
+                    openedState[idx] = !wasOpened;
+                    updateToggleButton();
+                    renderBoxes();
+                    if (!wasOpened) {
+                        const rect = card.getBoundingClientRect();
+                        launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                    }
+                });
+
+                boxesGrid.appendChild(card);
+            });
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        // Уведомление
+        function showToast(text) {
+            toastMsg.textContent = text;
+            toastMsg.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toastMsg.classList.add('hidden');
+            }, 3500);
+        }
+
+        // Кнопки управления
+        document.getElementById('btn-shuffle').addEventListener('click', () => {
+            initDraw();
+            showToast('Коробочки перемешаны и закрыты! Можно выбирать 🎁');
+        });
+
+        document.getElementById('btn-toggle-all').addEventListener('click', () => {
+            const allOpened = openedState.every(Boolean);
+            openedState = openedState.map(() => !allOpened);
+            updateToggleButton();
+            renderBoxes();
+            if (!allOpened) {
+                launchConfetti(window.innerWidth / 2, window.innerHeight / 3, 90);
+            }
+        });
+
+        document.getElementById('btn-edit').addEventListener('click', () => {
+            namesTextarea.value = participants.join('\n');
+            editModal.classList.remove('hidden');
+        });
+
+        function closeModal() {
+            editModal.classList.add('hidden');
+        }
+
+        document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+        document.getElementById('btn-cancel-edit').addEventListener('click', closeModal);
+
+        document.getElementById('btn-save-edit').addEventListener('click', () => {
+            const raw = namesTextarea.value.split('\n').map(s => s.trim()).filter(Boolean);
+            if (raw.length === 0) {
+                showToast('Добавьте хотя бы одного участника.');
+                return;
+            }
+            participants = raw;
+            closeModal();
+            initDraw();
+            showToast(`Сохранено участников: ${participants.length}. Жеребьёвка обновлена!`);
+        });
+
+        document.getElementById('btn-share').addEventListener('click', () => {
+            const tempInput = document.createElement('input');
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Ссылка скопирована! Отправьте её друзьям в чат.');
+            } catch (err) {
+                showToast('Не удалось скопировать. Просто отправьте ссылку из адресной строки.');
+            }
+            document.body.removeChild(tempInput);
+        });
+
+        // Генерация снежинок и звёзд
+        function createSnowAndStars() {
+            const container = document.getElementById('snow-container');
+            const snowSymbols = ['❄', '❅', '❆', '•'];
+
+            for (let i = 0; i < 36; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.textContent = snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
+                flake.style.left = `${Math.random() * 100}%`;
+                flake.style.fontSize = `${Math.random() * 12 + 8}px`;
+                flake.style.animationDuration = `${Math.random() * 9 + 7}s`;
+                flake.style.animationDelay = `${Math.random() * 10}s`;
+                container.appendChild(flake);
+            }
+
+            for (let i = 0; i < 18; i++) {
+                const star = document.createElement('div');
+                star.className = 'twinkle-star';
+                star.textContent = '✦';
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 85}%`;
+                star.style.fontSize = `${Math.random() * 10 + 7}px`;
+                star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                star.style.animationDelay = `${Math.random() * 4}s`;
+                container.appendChild(star);
+            }
+        }
+
+        // Конфетти
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const ctx = confettiCanvas.getContext('2d');
+        let confettiParticles = [];
+
+        function resizeCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function launchConfetti(originX, originY, count = 45) {
+            const colors = ['#fde047', '#f97316', '#ef4444', '#38bdf8', '#a855f7', '#34d399', '#ffffff'];
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 7 + 3;
+                confettiParticles.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 4,
+                    size: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 12,
+                    opacity: 1
+                });
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            for (let i = confettiParticles.length - 1; i >= 0; i--) {
+                const p = confettiParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.22; // гравитация
+                p.rotation += p.rotationSpeed;
+                p.opacity -= 0.015;
+
+                if (p.opacity <= 0) {
+                    confettiParticles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.globalAlpha = p.opacity;
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+            }
+            requestAnimationFrame(animateConfetti);
+        }
+
+        // Запуск при загрузке страницы
+        window.addEventListener('DOMContentLoaded', () => {
+            createSnowAndStars();
+            initDraw();
+            animateConfetti();
+        });
+    </script>
+</body>
+</html>
